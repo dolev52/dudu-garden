@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f3a2c">
+
+  <title>דודו דוד דהאן — תכנון והקמת גינות בר קיימא</title>
+  <meta name="description"
+    content="תכנון והקמת גינות בר קיימא בגליל המערבי. מעל 20 שנה של תכנון מדויק, בחירת צמחייה מותאמת ואסתטיקה שפוגשת טבע — מהנייר ועד לגינה החיה.">
+
+  <!-- TODO(deploy): replace with the real domain before going live -->
+  <link rel="canonical" href="https://www.dddb.co.il/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="דודו דוד דהאן · תכנון והקמת גינות בר-קיימא">
+  <meta property="og:title" content="דודו דוד דהאן — תכנון והקמת גינות בר-קיימא">
+  <meta property="og:description"
+    content="תכנון והקמת גינות בר קיימא בצפון הארץ. מעל 20 שנה של תכנון מדויק — מהנייר ועד לגינה החיה.">
+  <meta property="og:url" content="https://www.dddb.co.il/">
+  <meta property="og:image" content="https://www.dddb.co.il/assets/img/colour-mass-bed-1600.webp">
+  <meta property="og:image:alt" content="גינה בתכנון דודו דוד דהאן — ערוגות פורחות בשתילת מסות לצד רחבת אבן">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Critical Hebrew subsets only; the Latin faces load on demand via unicode-range -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/open-sans-400-hebrew.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/open-sans-700-hebrew.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero-1-640.webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ══════════════ NAV ══════════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#hero" aria-label="דודו דוד דהאן, תכנון גינות — לראש העמוד">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#2f3a2c" />
+          <path d="M24 37V20" stroke="#cdd4b1" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M24 24c0-5 3.6-9.2 9-10.4.6 6.2-3 11-9 11.4z" fill="#8a9a5f" />
+          <path d="M24 30c0-4.2-3-7.8-7.6-8.8-.5 5.2 2.6 9.3 7.6 9.6z" fill="#c4875c" />
+        </svg>
+        <span class="brand__text">
+          <b>דודו דוד דהאן</b>
+          <span>תכנון גינות · יוזמות ירוקות</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="ניווט ראשי">
+        <a href="#hero">בית</a>
+        <a href="#about">אודות</a>
+        <a href="#services">שירותים</a>
+        <a href="#gallery">גלריה</a>
+        <a href="#before-after">לפני ואחרי</a>
+        <a href="#plans">מסלולים</a>
+        <a href="#contact">צור קשר</a>
+        <a class="nav__cta" href="tel:+972523373497"><bdi>052-337-3497</bdi></a>
+      </nav>
+
+      <button class="nav__toggle" id="navToggle" aria-label="פתיחת תפריט" aria-expanded="false"
+        aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav__scrim" id="navScrim" hidden></div>
+
+  <main id="main">
+
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero__strip" id="heroStrip" aria-hidden="true"></div>
+      <div class="hero__scrim"></div>
+
+      <div class="hero__content">
+        <div class="wrap">
+          <div class="hero__panel">
+            <span class="hero__tag">צפון הארץ · תכנון בר קיימא</span>
+            <h1 id="heroTitle">הטבע הפרטי שלך<em>מתחיל בגינה נכונה</em></h1>
+            <p class="hero__lead">
+              תכנון והקמת גינות שמחברות אסתטיקה, פונקציונליות וטבע — מעל 20 שנה של
+              עבודה מדויקת על כל פרט, מהנייר ועד לגינה החיה.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#contact">
+                לתיאום ייעוץ
+                <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#gallery">לגלריית הפרויקטים</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">גלול<i></i></div>
+    </section>
+
+    <!-- ══════════════ STATS ══════════════ -->
+    <section class="stats" aria-label="נתונים על העסק">
+      <div class="wrap">
+        <div class="stats__grid reveal-stagger">
+          <div class="stat"><b data-count="20" data-suffix="+">20+</b><span>שנות ניסיון בתחום</span></div>
+          <div class="stat"><b>תכנון וביצוע</b><span>מהנייר ועד לגינה החיה</span></div>
+          <div class="stat"><b>א׳–ה׳</b><span>זמין בתיאום מראש</span></div>
+          <div class="stat"><b>צפון הארץ</b><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ ABOUT ══════════════ -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap">
+        <div class="about__grid">
+          <div class="about__copy reveal">
+            <span class="eyebrow">הסיפור מאחורי המזמרה</span>
+            <h2 id="aboutTitle">אהבה לטבע שהופכת לאדמה חיה</h2>
+            <p>
+              נעים להכיר, אני <strong>דוד דהאן</strong> — דודו. כבר <strong>מעל 20 שנה</strong>
+              אני מתכנן ומקים גינות בצפון הארץ. הכל התחיל מאהבה וחיבור עמוק לטבע,
+              ומהסיפוק שביצירה: לקחת רעיון על נייר וללוות אותו עד שהוא הופך לגינה שנושמת.
+            </p>
+            <p>
+              אני מאמין בגינון <strong>בר-קיימא</strong> — בחירת צמחייה המתאימה
+              למקום וללקוח, שילוב של אסתטיקה עם פונקציונליות, וחיבור המרחב לשימוש
+              היומיומי של הדייר. הגינה נועדה לשרת את מי שחי בה, וגם להיות יצירת אמנות.
+            </p>
+            <p>
+              מתכנן ומעצב צמחייה, בוגר קורסים מקצועיים בפקולטה לחקלאות.
+              כל תוכנית נשענת על ידע מעשי שנצבר בשטח — לא רק על שרטוט יפה.
+            </p>
+
+            <div class="vision">
+              <b>החזון שלי</b>
+              <p>
+                להיכנס אל תוך הבית של המשפחה עם אנרגיות טובות שמושפעות מהגינה שלהם.
+                הירוק והטבע משפיעים על הנפש — ואני כאן כדי שכל אחד יחווה את הגינה שלו.
+              </p>
+            </div>
+          </div>
+
+          <div class="about__visual reveal">
+            <div class="about__frame">
+              <img src="assets/img/about-portrait.JPG"
+                srcset="assets/img/about-portrait.JPG 700w, assets/img/about-portrait.JPG 1100w"
+                sizes="(max-width: 860px) 90vw, 40vw" width="700" height="875" loading="lazy" decoding="async"
+                alt="גינה בתכנון דודו דוד דהאן — סטרליציה פורחת לצד שביל אבן טבעית ומדשאה">
+            </div>
+            <div class="badge"><b>20+</b><span>שנות ניסיון</span></div>
+          </div>
+        </div>
+
+        <!-- Why me -->
+        <div class="why">
+          <h3 class="why__title reveal">למה לבחור דווקא בי?</h3>
+          <div class="why__grid reveal-stagger">
+            <article class="card--why">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3.2 2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <b>ניסיון של מעל 20 שנה</b>
+              <p>ידע מעשי שנצבר במאות פרויקטים בשטח — מהתכנון הראשוני ועד הביצוע והקליטה.</p>
+            </article>
+
+            <article class="card--why">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3c-3 4-6 6-6 10a6 6 0 0012 0c0-4-3-6-6-10z" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <b>אסתטיקה שפוגשת טבע</b>
+              <p>שילוב מדויק בין יופי לצמחייה מקומית — גינה שנראית טבעית ומטופחת בו־זמנית.</p>
+            </article>
+
+            <article class="card--why">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 22s-7-5-7-11a7 7 0 1114 0c0 6-7 11-7 11z" stroke-linejoin="round" />
+                  <circle cx="12" cy="11" r="2.5" />
+                </svg>
+              </div>
+              <b>צמחייה מותאמת אישית</b>
+              <p>בחירת צמחייה המתאימה למקום וללקוח.</p>
+            </article>
+
+            <article class="card--why">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <b>פונקציונליות לדייר</b>
+              <p>הגינה מתוכננת סביב השימוש היומיומי שלכם במרחב, לא רק סביב המראה.</p>
+            </article>
+
+            <article class="card--why">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M22 10L12 4 2 10l10 6 10-6z" stroke-linejoin="round" />
+                  <path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <b>הכשרה מקצועית</b>
+              <p>מתכנן ומעצב צמחייה, מערכות השקייה, בוגר קורסים מקצועיים בפקולטה לחקלאות.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SERVICES ══════════════ -->
+    <section class="section services" id="services" aria-labelledby="servicesTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">מה אני עושה</span>
+          <h2 id="servicesTitle">שירותים — מהתכנון ועד הגינה החיה</h2>
+          <p>ליווי מלא או שלב בודד, לפי מה שהפרויקט שלכם צריך.</p>
+        </div>
+
+        <div class="services__grid reveal-stagger">
+          <article class="card--svc">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M3 5h18v14H3z" stroke-linejoin="round" />
+                <path d="M3 10h18M9 19V10" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>תכנון גינות</h3>
+            <p>תוכנית שלד - עצים, שבילים, דומם.
+              <br />
+              תוכנית נטיעה, שתילה.
+              <br />
+              תוכנית השקייה.
+            </p>
+          </article>
+
+          <article class="card--svc">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M14.5 3.5l6 6M3 21l3-1 12-12-2-2L4 18l-1 3z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>ליווי והקמת הגינה</h3>
+            <p>מהנייר לשטח: ליווי הביצוע, פיקוח על השתילות והקפדה שהתוכנית מתממשת כפי שתוכננה.
+              <br />
+              מערכות השקיה מתקדמות, שיקום וחידוש גינות.
+            </p>
+          </article>
+
+          <article class="card--svc">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4 20h16M6 20v-6a6 6 0 0112 0v6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 8V3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>גינות גג ומרפסת</h3>
+            <p>תכנון וביצוע למרחבים עירוניים — עומסים, ניקוז, מצעים קלים וצמחייה שמחזיקה בתנאי גג.</p>
+          </article>
+          <!--
+          <article class="card--svc">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 21c-4 0-7-2.7-7-6.5C5 10 12 3 12 3s7 7 7 11.5c0 3.8-3 6.5-7 6.5z"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>מערכות השקיה מתקדמות</h3>
+            <p>תכנון השקיה חסכוני ומדויק, מותאם לאזורי הצמחייה — כולל בקרה ממוחשבת.</p>
+          </article>
+
+          <article class="card--svc">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M20.5 12a8.5 8.5 0 11-3-6.5" stroke-linecap="round" />
+                <path d="M21 4v5h-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>שיקום וחידוש גינות</h3>
+            <p>גינה קיימת שלא עובדת? בחינה מחדש של הצמחייה, ההשקיה והמרחב — ותוכנית לשיקום.</p>
+          </article>
+
+          <article class="card--svc">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3v18M5 8l7-5 7 5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M5 8v8l7 5 7-5V8" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>תחזוקה מדויקת</h3>
+            <p>ליווי עונתי שומר על הגינה בשיאה — גיזום, דישון, כיוון השקיה והחלפות עונתיות.</p>
+          </article>
+        -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ GALLERY ══════════════ -->
+    <section class="section gallery" id="gallery" aria-labelledby="galleryTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">גלריית פרויקטים</span>
+          <h2 id="galleryTitle">מהנייר אל הגינה החיה</h2>
+          <p>מבחר פרויקטים מהשטח — גינות פרטיות, הרחבות, מרפסות וגגות ברחבי הגליל המערבי.</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="סינון הגלריה לפי נושא">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">הכל</button>
+          <button class="filter" type="button" data-filter="gardens" aria-pressed="false">גינות פרטיות</button>
+          <button class="filter" type="button" data-filter="paths" aria-pressed="false">שבילים ואבן</button>
+          <button class="filter" type="button" data-filter="planting" aria-pressed="false">פריחה וצמחייה</button>
+          <button class="filter" type="button" data-filter="terrace" aria-pressed="false">מרפסות וגגות</button>
+        </div>
+
+        <div class="gallery__grid" id="galleryGrid">
+          <!-- Generated from assets/img/manifest.json — see gen_gallery.py.
+           Tiles are static markup so photos and captions stay crawlable. -->
+          <button class="tile is-tall" type="button" data-cat="gardens planting"
+            data-full="assets/img/strelitzia-flagstone-1600.webp" data-caption="סטרליציה ושביל אבן — גינה פרטית">
+            <img src="assets/img/strelitzia-flagstone-600.webp"
+              srcset="assets/img/strelitzia-flagstone-600.webp 600w, assets/img/strelitzia-flagstone-1000.webp 1000w, assets/img/strelitzia-flagstone-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
+              decoding="async" alt="סטרליציה צהובה פורחת לצד שביל אבן טבעית ומדשאה בגינה פרטית">
+            <span class="tile__cap"><small>גינה פרטית</small>סטרליציה ושביל אבן</span>
+          </button>
+
+          <!--
+          <button class="tile" type="button" data-cat="gardens planting"
+            data-full="assets/img/koppel-path-flowers-1600.webp" data-caption="שביל וגבול פורח — גינת קופל · כברי">
+            <img src="assets/img/koppel-path-flowers-600.webp"
+              srcset="assets/img/koppel-path-flowers-600.webp 600w, assets/img/koppel-path-flowers-1000.webp 1000w, assets/img/koppel-path-flowers-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
+              decoding="async" alt="שביל אבן עם ערוגות פורחות משני צדדיו בגינת משפחת קופל בכברי">
+            <span class="tile__cap"><small>גינת קופל · כברי</small>שביל וגבול פורח</span>
+          </button>
+        -->
+
+          <button class="tile" type="button" data-cat="planting" data-full="assets/img/roses-sand-circle-1600.webp"
+            data-caption="ורדים ומרבדי כיסוי — פריחה וצמחייה">
+            <img src="assets/img/roses-sand-circle-600.webp"
+              srcset="assets/img/roses-sand-circle-600.webp 600w, assets/img/roses-sand-circle-1000.webp 1000w, assets/img/roses-sand-circle-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
+              decoding="async" alt="ערוגת ורדים אדומים ומרבדי צמחי כיסוי סביב רחבת חול מעוגלת">
+            <span class="tile__cap"><small>פריחה וצמחייה</small>ורדים ומרבדי כיסוי</span>
+          </button>
+
+          <!--
+          <button class="tile is-tall" type="button" data-cat="gardens planting"
+            data-full="assets/img/yellow-strelitzia-1600.webp" data-caption="סטרליציה בכניסה — גינה פרטית">
+            <img src="assets/img/yellow-strelitzia-600.webp"
+              srcset="assets/img/yellow-strelitzia-600.webp 600w, assets/img/yellow-strelitzia-1000.webp 1000w, assets/img/yellow-strelitzia-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
+              decoding="async" alt="סטרליציה בעלת עלווה צהובה בולטת לצד שביל הכניסה לבית">
+            <span class="tile__cap"><small>גינה פרטית</small>סטרליציה בכניסה</span>
+          </button>
+        -->
+
+          <button class="tile" type="button" data-cat="gardens paths" data-full="assets/img/paver-path-border-1600.webp"
+            data-caption="שביל מרצפות — שבילים ואבן">
+            <img src="assets/img/paver-path-border-600.webp"
+              srcset="assets/img/paver-path-border-600.webp 600w, assets/img/paver-path-border-1000.webp 1000w, assets/img/paver-path-border-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
+              decoding="async" alt="שביל מרצפות אפורות עם ערוגת צמחייה מלווה לאורכו">
+            <span class="tile__cap"><small>שבילים ואבן</small>שביל מרצפות</span>
+          </button>
+
+          <button class="tile" type="button" data-cat="gardens planting" data-full="assets/img/rose-path-1600.webp"
+            data-caption="שביל הוורדים — פריחה וצמחייה">
+            <img src="assets/img/rose-path-600.webp"
+              srcset="assets/img/rose-path-600.webp 600w, assets/img/rose-path-1000.webp 1000w, assets/img/rose-path-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
+              decoding="async" alt="שביל גינה עובר בין ערוגות ורדים אדומים פורחים וצמחייה בוגרת">
+            <span class="tile__cap"><small>פריחה וצמחייה</small>שביל הוורדים</span>
+          </button>
+
+          <button class="tile is-tall" type="button" data-cat="planting"
+            data-full="assets/img/roses-bougainvillea-1600.webp" data-caption="ורדים ובוגנוויליה — פריחה וצמחייה">
+            <img src="assets/img/roses-bougainvillea-600.webp"
+              srcset="assets/img/roses-bougainvillea-600.webp 600w, assets/img/roses-bougainvillea-1000.webp 1000w, assets/img/roses-bougainvillea-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
+              decoding="async" alt="ורדים אדומים ובוגנוויליה פורחת לצד צמחי כיסוי כסופים">
+            <span class="tile__cap"><small>פריחה וצמחייה</small>ורדים ובוגנוויליה</span>
+          </button>
+
+          <!--
+          <button class="tile" type="button" data-cat="gardens paths"
+            data-full="assets/img/strelitzia-stone-path-1600.webp" data-caption="מדרך אבן וסטרליציה — שבילים ואבן">
+            <img src="assets/img/strelitzia-stone-path-600.webp"
+              srcset="assets/img/strelitzia-stone-path-600.webp 600w, assets/img/strelitzia-stone-path-1000.webp 1000w, assets/img/strelitzia-stone-path-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
+              decoding="async" alt="מדרכי אבן גדולים בין ערוגות שתולות לצד סטרליציה בעלת עלווה בהירה">
+            <span class="tile__cap"><small>שבילים ואבן</small>מדרך אבן וסטרליציה</span>
+          </button>
+        -->
+
+          <button class="tile" type="button" data-cat="planting" data-full="assets/img/wall-flower-border-1600.webp"
+            data-caption="גבול פורח לאורך הקיר — פריחה וצמחייה">
+            <img src="assets/img/wall-flower-border-600.webp"
+              srcset="assets/img/wall-flower-border-600.webp 600w, assets/img/wall-flower-border-1000.webp 1000w, assets/img/wall-flower-border-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
+              decoding="async" alt="ערוגה פורחת בגוונים אדומים וירוקים לאורך קיר הבית הלבן">
+            <span class="tile__cap"><small>פריחה וצמחייה</small>גבול פורח לאורך הקיר</span>
+          </button>
+
+          <!--
+          <button class="tile is-tall" type="button" data-cat="gardens paths"
+            data-full="assets/img/side-path-roses-1600.webp" data-caption="שביל צד וורדים — שבילים ואבן">
+            <img src="assets/img/side-path-roses-600.webp"
+              srcset="assets/img/side-path-roses-600.webp 600w, assets/img/side-path-roses-1000.webp 1000w, assets/img/side-path-roses-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
+              decoding="async" alt="שביל מרצפות צר לאורך צד הבית עם ערוגת ורדים פורחת">
+            <span class="tile__cap"><small>שבילים ואבן</small>שביל צד וורדים</span>
+          </button>
+        -->
+
+          <button class="tile" type="button" data-cat="planting" data-full="assets/img/purple-border-1600.webp"
+            data-caption="גבול פורח סגול — פריחה וצמחייה">
+            <img src="assets/img/purple-border-600.webp"
+              srcset="assets/img/purple-border-600.webp 600w, assets/img/purple-border-1000.webp 1000w, assets/img/purple-border-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
+              decoding="async" alt="ערוגה פורחת בגוונים סגולים וורודים לאורך שביל הגינה">
+            <span class="tile__cap"><small>פריחה וצמחייה</small>גבול פורח סגול</span>
+          </button>
+
+          <!--
+          <button class="tile" type="button" data-cat="paths" data-full="assets/img/flagstone-grass-joint-1600.webp"
+            data-caption="פרט מישקי דשא — שבילים ואבן">
+            <img src="assets/img/flagstone-grass-joint-600.webp"
+              srcset="assets/img/flagstone-grass-joint-600.webp 600w, assets/img/flagstone-grass-joint-1000.webp 1000w, assets/img/flagstone-grass-joint-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
+              decoding="async" alt="פרט קרוב של לוחות אבן טבעית עם מישקי דשא ירוקים ביניהם">
+            <span class="tile__cap"><small>שבילים ואבן</small>פרט מישקי דשא</span>
+          </button>
+
+          <button class="tile" type="button" data-cat="planting gardens"
+            data-full="assets/img/colour-mass-bed-1600.webp" data-caption="שתילה במסות — פריחה וצמחייה">
+            <img src="assets/img/colour-mass-bed-600.webp"
+              srcset="assets/img/colour-mass-bed-600.webp 600w, assets/img/colour-mass-bed-1000.webp 1000w, assets/img/colour-mass-bed-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
+              decoding="async" alt="ערוגה עשירה בפריחה כתומה וסגולה בשתילת מסות לצד רחבת אבן">
+            <span class="tile__cap"><small>פריחה וצמחייה</small>שתילה במסות</span>
+          </button>
+         
+          <button class="tile is-tall" type="button" data-cat="planting gardens"
+            data-full="assets/img/colour-bed-wide-1600.webp" data-caption="ערוגות הצבע — גינה פרטית">
+            <img src="assets/img/colour-bed-wide-600.webp"
+              srcset="assets/img/colour-bed-wide-600.webp 600w, assets/img/colour-bed-wide-1000.webp 1000w, assets/img/colour-bed-wide-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
+              decoding="async" alt="מבט רחב על ערוגות פורחות בגוונים חמים לצד רחבת אבן טבעית">
+            <span class="tile__cap"><small>גינה פרטית</small>ערוגות הצבע</span>
+          </button>
+        -->
+
+          <button class="tile" type="button" data-cat="gardens paths" data-full="assets/img/patio-border-1600.webp"
+            data-caption="רחבת ישיבה — גינה פרטית">
+            <img src="assets/img/patio-border-600.webp"
+              srcset="assets/img/patio-border-600.webp 600w, assets/img/patio-border-1000.webp 1000w, assets/img/patio-border-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
+              decoding="async" alt="רחבת ישיבה מאבן טבעית מוקפת בגבול צמחייה פורחת">
+            <span class="tile__cap"><small>גינה פרטית</small>רחבת ישיבה</span>
+          </button>
+
+          <button class="tile is-tall" type="button" data-cat="planting"
+            data-full="assets/img/nasturtium-daisies-1600.webp" data-caption="פריחת אביב — פריחה וצמחייה">
+            <img src="assets/img/nasturtium-daisies-600.webp"
+              srcset="assets/img/nasturtium-daisies-600.webp 600w, assets/img/nasturtium-daisies-1000.webp 1000w, assets/img/nasturtium-daisies-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
+              decoding="async" alt="מרבד פורח של כובע הנזיר כתום וחרציות לבנות בפריחת אביב">
+            <span class="tile__cap"><small>פריחה וצמחייה</small>פריחת אביב</span>
+          </button>
+
+          <button class="tile" type="button" data-cat="terrace" data-full="assets/img/geranium-planter-1600.webp"
+            data-caption="אדנית גרניום — מרפסות וגגות">
+            <img src="assets/img/geranium-planter-600.webp"
+              srcset="assets/img/geranium-planter-600.webp 600w, assets/img/geranium-planter-1000.webp 1000w, assets/img/geranium-planter-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
+              decoding="async" alt="אדנית בטון עם גרניום ורוד פורח בשפע על רצפת דק עץ">
+            <span class="tile__cap"><small>מרפסות וגגות</small>אדנית גרניום</span>
+          </button>
+
+          <button class="tile" type="button" data-cat="terrace" data-full="assets/img/cascade-planters-1600.webp"
+            data-caption="צמחייה נופלת — מרפסות וגגות">
+            <img src="assets/img/cascade-planters-600.webp"
+              srcset="assets/img/cascade-planters-600.webp 600w, assets/img/cascade-planters-1000.webp 1000w, assets/img/cascade-planters-1600.webp 1600w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
+              decoding="async" alt="שורת אדניות בטון עם צמחייה כסופה נופלת על מרפסת דק">
+            <span class="tile__cap"><small>מרפסות וגגות</small>צמחייה נופלת</span>
+          </button>
+
+          <!--
+          <button class="tile is-tall" type="button" data-cat="terrace planting"
+            data-full="assets/img/amaryllis-planter-1000.webp" data-caption="אמריליס במרפסת — מרפסות וגגות">
+            <img src="assets/img/amaryllis-planter-600.webp"
+              srcset="assets/img/amaryllis-planter-600.webp 600w, assets/img/amaryllis-planter-1000.webp 1000w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
+              decoding="async" alt="פרח אמריליס אדום גדול פורח באדנית בטון על מרפסת">
+            <span class="tile__cap"><small>מרפסות וגגות</small>אמריליס במרפסת</span>
+          </button>
+        -->
+
+          <button class="tile is-tall" type="button" data-cat="terrace"
+            data-full="assets/img/deck-planter-grass-1000.webp" data-caption="אדנית על הדק — מרפסות וגגות">
+            <img src="assets/img/deck-planter-grass-600.webp"
+              srcset="assets/img/deck-planter-grass-600.webp 600w, assets/img/deck-planter-grass-1000.webp 1000w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
+              decoding="async" alt="אדנית בטון מוארכת עם צמחייה ירוקה על מרפסת דק עץ מתחת לעץ בוגר">
+            <span class="tile__cap"><small>מרפסות וגגות</small>אדנית על הדק</span>
+          </button>
+          <!--
+          
+          <button class="tile is-tall" type="button" data-cat="gardens"
+            data-full="assets/img/givati-bamboo-fence-1000.webp" data-caption="ערוגה לאורך הגדר — גינת גבעתי · מנות">
+            <img src="assets/img/givati-bamboo-fence-600.webp"
+              srcset="assets/img/givati-bamboo-fence-600.webp 600w, assets/img/givati-bamboo-fence-1000.webp 1000w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
+              decoding="async" alt="ערוגה צפופה בצמחייה ירוקה ואדומה לאורך גדר במבוק בגינת משפחת גבעתי">
+            <span class="tile__cap"><small>גינת גבעתי · מנות</small>ערוגה לאורך הגדר</span>
+          </button>
+
+          <button class="tile is-tall" type="button" data-cat="gardens planting"
+            data-full="assets/img/givati-hill-view-1000.webp" data-caption="נוף וצמחייה חסכונית — גינת גבעתי · מנות">
+            <img src="assets/img/givati-hill-view-600.webp"
+              srcset="assets/img/givati-hill-view-600.webp 600w, assets/img/givati-hill-view-1000.webp 1000w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
+              decoding="async" alt="ערוגת צמחייה חסכונית במים על מדרון עם נוף פתוח לגבעות הגליל">
+            <span class="tile__cap"><small>גינת גבעתי · מנות</small>נוף וצמחייה חסכונית</span>
+          </button>
+
+          <button class="tile is-tall" type="button" data-cat="gardens"
+            data-full="assets/img/koppel-dusk-beds-1000.webp" data-caption="בין הערביים — גינת קופל · כברי">
+            <img src="assets/img/koppel-dusk-beds-600.webp"
+              srcset="assets/img/koppel-dusk-beds-600.webp 600w, assets/img/koppel-dusk-beds-1000.webp 1000w"
+              sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
+              decoding="async" alt="עץ צעיר וערוגות שתולות בשעת בין הערביים בגינת משפחת קופל">
+            <span class="tile__cap"><small>גינת קופל · כברי</small>בין הערביים</span>
+          </button>
+        -->
+        </div>
+
+        <p class="gallery__note">מבחר מתוך פרויקטים שתוכננו והוקמו בגליל המערבי — משלב ההקמה ועד הגינה החיה.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ BEFORE / AFTER ══════════════ -->
+    <section class="section ba" id="before-after" aria-labelledby="baTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">אותה נקודת מבט</span>
+          <h2 id="baTitle">לפני ואחרי — גררו כדי לראות</h2>
+          <p>
+            כל זוג צולם מאותה נקודה: משטח עפר או שלב הקמה מול הגינה אחרי קליטה.
+            גררו את הידית עם העכבר או האצבע, או השתמשו במקשי החיצים.
+          </p>
+        </div>
+
+        <div class="ba__list" id="baList">
+          <!-- populated by app.js from BA_ITEMS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ PROCESS ══════════════ -->
+    <section class="section process" aria-labelledby="processTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">איך זה עובד</span>
+          <h2 id="processTitle">מהפגישה הראשונה ועד הגינה שנקלטה</h2>
+          <p>תהליך ברור, בלי הפתעות — אתם יודעים בכל רגע איפה הפרויקט עומד.</p>
+        </div>
+
+        <div class="steps reveal-stagger">
+          <article class="step">
+            <h3>פגישה בשטח</h3>
+            <p>מגיע אליכם, מודד, מבין את המרחב ומקשיב — איך אתם באמת רוצים לחיות בגינה.</p>
+          </article>
+          <article class="step">
+            <h3>תכנון</h3>
+            <p>תוכנית שלד, שבילים ורחבות, תוכנית שתילה עד רמת השתיל ותוכנית השקיה מפורטת.</p>
+          </article>
+          <article class="step">
+            <h3>ביצוע וליווי</h3>
+            <p>עבודות עפר, אבן, השקיה ושתילה — בליווי צמוד שלי כדי שהתוכנית תתממש במדויק.</p>
+          </article>
+          <article class="step">
+            <h3>קליטה ותחזוקה</h3>
+            <p>ליווי בחודשי הקליטה הראשונים, כיוון ההשקיה והנחיות תחזוקה שתוכלו לעבוד לפיהן.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ PLANS ══════════════ -->
+    <section class="section plans" id="plans" aria-labelledby="plansTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">מסלולי עבודה</span>
+          <h2 id="plansTitle">בוחרים את המסלול שמתאים לגינה שלכם</h2>
+          <p>שלושה מסלולים גמישים — מתכנון מלא ומפורט, דרך ביצוע צמוד ועד פיקוח וליווי שתילות בשטח.</p>
+        </div>
+
+        <div class="plans__grid reveal-stagger">
+          <article class="plan">
+            <p class="plan__num">מסלול 01</p>
+            <h3>תוכנית 5,000</h3>
+            <p class="plan__sub">תכנון מלא ומפורט של הגינה — הבסיס לכל פרויקט מוצלח.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span>תוכנית השקיה מפורטת</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span>תוכנית שלד — שבילים, עצים ורחבות</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span>תוכנית שתילה מסודרת עד רמת השתיל</span></li>
+            </ul>
+            <a class="btn btn--dark" href="#contact">לפרטים ותיאום</a>
+          </article>
+
+          <article class="plan plan--featured">
+            <span class="plan__flag">הכי מבוקש</span>
+            <p class="plan__num">מסלול 02</p>
+            <h3>תכנון + ביצוע</h3>
+            <p class="plan__sub">תכנון מלא יחד עם הקמה בשטח — פתרון מקצה לקצה.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span>כל התכנון של תוכנית 5,000</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span>עלות הביצוע נקבעת לפי כתב כמויות</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span><strong>25% הנחה</strong> על שלב התכנון</span></li>
+            </ul>
+            <a class="btn btn--primary" href="#contact">לפרטים ותיאום</a>
+          </article>
+
+          <article class="plan">
+            <p class="plan__num">מסלול 03</p>
+            <h3>תכנון + פיקוח וליווי</h3>
+            <p class="plan__sub">תכנון מלא עם ליווי צמוד לשתילות בשטח — לשקט נפשי מלא.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span>כל התכנון של תוכנית 5,000</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span>פיקוח וליווי שתילות בשטח</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg><span>התשלום נקבע לפי ימי עבודה</span></li>
+            </ul>
+            <a class="btn btn--dark" href="#contact">לפרטים ותיאום</a>
+          </article>
+        </div>
+
+        <p class="plans__note">המחיר הסופי נקבע לאחר פגישה בשטח והבנת היקף הפרויקט.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ FAQ ══════════════ -->
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">שאלות נפוצות</span>
+          <h2 id="faqTitle">מה שלקוחות שואלים אותי בטלפון</h2>
+        </div>
+
+        <div class="faq__list reveal">
+          <details class="faq__item">
+            <summary>באילו אזורים אתה עובד?</summary>
+            <p>אני עובד בעיקר בגליל המערבי והסביבה — הרחבות ביישובים ובקיבוצים, בנייני דירות ובתים פרטיים. לפרויקטים
+              מחוץ לאזור, מוזמנים לפנות ונבדוק יחד.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>כמה זמן לוקח לתכנן גינה?</summary>
+            <p>אחרי הפגישה בשטח, תוכנית מלאה נמסרת בדרך כלל תוך מספר שבועות — תלוי בגודל הגינה ובמורכבות השטח. תכנון טוב
+              לוקח זמן, והוא מה שחוסך כסף וטעויות בשלב הביצוע.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>אפשר לקבל רק תכנון, בלי ביצוע?</summary>
+            <p>בהחלט. מסלול «תוכנית 5,000» הוא תכנון מלא ומפורט שאפשר להעביר לכל קבלן מבצע — כולל תוכנית שלד, תוכנית
+              שתילה עד רמת השתיל ותוכנית השקיה.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>מתי הזמן הנכון לשתול?</summary>
+            <p>עונות המעבר — סתיו ואביב — הן הזמן הטוב ביותר לשתילה, כי הצמח נקלט בקלות לפני החום או הקור. אפשר לתכנן
+              בכל תקופה ולתזמן את השתילה לחלון הנכון.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>הגינה תצטרך הרבה מים?</summary>
+            <p>לא בהכרח. אני בוחר צמחייה שמתאימה לאקלים המקומי ולתנאי השטח, ומתכנן השקיה מדויקת לפי אזורי צמחייה. גינה
+              מתוכננת נכון צורכת הרבה פחות מים מגינה שנשתלה באקראי.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary>אפשר לתכנן גינה על גג או מרפסת?</summary>
+            <p>כן — זה אחד הדברים שאני הכי אוהב לעשות. גינת גג או מרפסת דורשת התייחסות לעומסים, לניקוז, למצעים קלים
+              ולצמחייה שמחזיקה בתנאי חשיפה קשים.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ CONTACT ══════════════ -->
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">בואו נדבר</span>
+          <h2 id="contactTitle">נתחיל לתכנן את הגינה שלכם</h2>
+          <p>השאירו פרטים ואחזור אליכם, או פנו ישירות בטלפון ובוואטסאפ.</p>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__info reveal">
+            <div class="info">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path
+                    d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.5-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z" />
+                </svg>
+              </div>
+              <div>
+                <b>טלפון</b>
+                <a href="tel:+972523373497"><bdi>052-337-3497</bdi></a>
+              </div>
+            </div>
+
+            <div class="info">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="4" width="20" height="16" rx="2.5" />
+                  <path d="M22 6.5l-10 7-10-7" />
+                </svg>
+              </div>
+              <div>
+                <b>אימייל</b>
+                <a href="mailto:yozmayeruka@gmail.com"><bdi>yozmayeruka@gmail.com</bdi></a>
+              </div>
+            </div>
+
+            <div class="info">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 22s-7-5-7-11a7 7 0 1114 0c0 6-7 11-7 11z" />
+                  <circle cx="12" cy="11" r="2.5" />
+                </svg>
+              </div>
+              <div>
+                <b>אזור שירות</b>
+                <span>הגליל המערבי והסביבה</span>
+              </div>
+            </div>
+
+            <div class="info">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3.2 2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <b>זמינות</b>
+                <span>ראשון–חמישי · בתיאום מראש</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="form reveal" id="contactForm" novalidate>
+            <div class="field">
+              <label for="f-name">שם מלא</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="איך קוראים לך?" required
+                aria-describedby="e-name">
+              <span class="field__error" id="e-name" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="f-phone">טלפון</label>
+              <!-- LTR value inside an RTL form — label stays RTL, input does not -->
+              <input id="f-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel"
+                placeholder="050-0000000" required aria-describedby="e-phone">
+              <span class="field__error" id="e-phone" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="f-topic">מה מעניין אתכם?</label>
+              <select id="f-topic" name="topic">
+                <option value="תכנון גינה">תכנון גינה</option>
+                <option value="תכנון + ביצוע">תכנון + ביצוע</option>
+                <option value="תכנון + פיקוח וליווי">תכנון + פיקוח וליווי</option>
+                <option value="גינת גג או מרפסת">גינת גג או מרפסת</option>
+                <option value="שיקום גינה קיימת">שיקום גינה קיימת</option>
+                <option value="אחר">אחר</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-msg">איך אפשר לעזור?</label>
+              <textarea id="f-msg" name="message"
+                placeholder="ספרו לי בקצרה על הגינה או הפרויקט — גודל, מיקום, ומה חשוב לכם."
+                aria-describedby="e-msg"></textarea>
+              <span class="field__error" id="e-msg" role="alert"></span>
+            </div>
+
+            <!-- honeypot: bots fill it, humans never see it -->
+            <div class="hp" aria-hidden="true">
+              <label for="f-company">אל תמלאו שדה זה</label>
+              <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit" data-send="whatsapp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.6.2s-.7 1-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 01-2.4-1.5 9 9 0 01-1.6-2c-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5H8c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4l-.6-.3z" />
+                  <path
+                    d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z" />
+                </svg>
+                שליחה בוואטסאפ
+              </button>
+              <button class="btn btn--ghost" type="button" data-send="email">שליחה במייל</button>
+            </div>
+
+            <p class="form__note">
+              הטופס פותח את וואטסאפ או תוכנת המייל שלכם עם ההודעה מוכנה — לא נשמר כאן מידע.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>
+        <b>דוד דודו דהאן · תכנון גינות</b>
+        <span>יוזמות ירוקות · הגליל המערבי · להכניס את הטבע הביתה</span>
+      </div>
+      <nav class="footer__links" aria-label="ניווט תחתון">
+        <a href="#about">אודות</a>
+        <a href="#gallery">גלריה</a>
+        <a href="#plans">מסלולים</a>
+        <a href="#faq">שאלות נפוצות</a>
+        <a href="#contact">צור קשר</a>
+      </nav>
+      <p>© <span id="year">2026</span> · כל הזכויות שמורות</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat"
+    href="https://wa.me/972523373497?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%95%D7%93%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8"
+    target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path
+        d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.6.2s-.7 1-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 01-2.4-1.5 9 9 0 01-1.6-2c-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5H8c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4l-.6-.3z" />
+      <path
+        d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z" />
+    </svg>
+  </a>
+
+  <!-- ══════════════ LIGHTBOX ══════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="תצוגת תמונה מוגדלת" hidden>
+    <button class="lightbox__btn lightbox__close" id="lbClose" type="button" aria-label="סגירה">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <button class="lightbox__btn lightbox__prev" id="lbPrev" type="button" aria-label="התמונה הקודמת">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button class="lightbox__btn lightbox__next" id="lbNext" type="button" aria-label="התמונה הבאה">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <figure>
+      <!-- no src= until opened: an empty src resolves to the page URL and refetches it -->
+      <img class="lightbox__img" id="lbImg" alt="">
+      <figcaption class="lightbox__cap" id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <script>window.__IMG = {"hero-1": [["hero-1-640.webp", 640, 853], ["hero-1-1000.webp", 1000, 1333]], "hero-2": [["hero-2-640.webp", 640, 854]], "hero-3": [["hero-3-640.webp", 640, 853], ["hero-3-1000.webp", 1000, 1333]], "hero-4": [["hero-4-640.webp", 640, 853], ["hero-4-1000.webp", 1000, 1333]], "hero-5": [["hero-5-640.webp", 640, 853], ["hero-5-1000.webp", 1000, 1333]], "hero-6": [["hero-6-640.webp", 640, 853], ["hero-6-1000.webp", 1000, 1333]], "ba-curved-path-before": [["ba-curved-path-before-900.webp", 900, 675]], "ba-curved-path-after": [["ba-curved-path-after-900.webp", 900, 675]], "ba-stone-steps-before": [["ba-stone-steps-before-900.webp", 900, 675]], "ba-stone-steps-after": [["ba-stone-steps-after-900.webp", 900, 675]], "ba-side-strip-before": [["ba-side-strip-before-900.webp", 900, 675], ["ba-side-strip-before-1500.webp", 1500, 1125]], "ba-side-strip-after": [["ba-side-strip-after-900.webp", 900, 675], ["ba-side-strip-after-1500.webp", 1500, 1125]], "ba-deck-bed-before": [["ba-deck-bed-before-900.webp", 900, 675], ["ba-deck-bed-before-1500.webp", 1500, 1125]], "ba-deck-bed-after": [["ba-deck-bed-after-900.webp", 900, 675], ["ba-deck-bed-after-1500.webp", 1500, 1125]]};</script>
+  <script src="assets/js/app.js" defer></script>
+
+  <!-- ══════════════ STRUCTURED DATA ══════════════ -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://www.dddb.co.il/#business",
+      "name": "דוד דודו דהאן · יוזמות ירוקות",
+      "alternateName": "יוזמות ירוקות",
+      "description": "תכנון והקמת גינות בר קיימא בגליל המערבי. מעל 20 שנה של תכנון מדויק, בחירת צמחייה מותאמת ואסתטיקה שפוגשת טבע.",
+      "url": "https://www.dddb.co.il/",
+      "telephone": "+972-52-337-3497",
+      "email": "yozmayeruka@gmail.com",
+      "image": "https://www.dddb.co.il/assets/img/colour-mass-bed-1600.webp",
+      "priceRange": "₪₪",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "צפון הארץ",
+        "addressCountry": "IL"
+      },
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "צפון הארץ" },
+        { "@type": "AdministrativeArea", "name": "הגליל המערבי" },
+        { "@type": "AdministrativeArea", "name": "הגליל העליון" },
+        { "@type": "AdministrativeArea", "name": "עכו" },
+        { "@type": "AdministrativeArea", "name": "נהריה" },
+        { "@type": "AdministrativeArea", "name": "מעלות תרשיחא" },
+        { "@type": "AdministrativeArea", "name": "כרמיאל" },
+        { "@type": "AdministrativeArea", "name": "אחיהוד" },
+        { "@type": "AdministrativeArea", "name": "שלומי" },
+        { "@type": "AdministrativeArea", "name": "מצפה הילה" },
+        { "@type": "AdministrativeArea", "name": "יסוד המעלה" }
+      ],
+      "founder": { "@type": "Person", "name": "דוד דודו דהאן", "jobTitle": "הנדסאי תכנון ועיצוב נוף" },
+      "knowsLanguage": ["he", "en"],
+      "slogan": "להכניס את הטבע הביתה",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "מסלולי עבודה",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "תוכנית 5,000 — תכנון גינה מלא",
+              "description": "תוכנית שלד, תוכנית שתילה עד רמת השתיל ותוכנית השקיה מפורטת."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "תכנון + ביצוע",
+              "description": "תכנון מלא יחד עם הקמה בשטח. עלות הביצוע לפי כתב כמויות, עם 25% הנחה על שלב התכנון."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "תכנון + פיקוח וליווי שתילות",
+              "description": "תכנון מלא עם ליווי צמוד לשתילות בשטח. התשלום לפי ימי עבודה."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "גינות גג ומרפסת",
+              "description": "תכנון וביצוע לגגות ומרפסות — עומסים, ניקוז, מצעים קלים וצמחייה מתאימה."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "מערכות השקיה מתקדמות",
+              "description": "תכנון השקיה חסכוני ומדויק לפי אזורי צמחייה, כולל בקרה ממוחשבת."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.dddb.co.il/#website",
+      "url": "https://www.dddb.co.il/",
+      "name": "דוד דהן · תכנון גינות",
+      "inLanguage": "he-IL",
+      "publisher": { "@id": "https://www.dddb.co.il/#business" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.dddb.co.il/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "באילו אזורים אתה עובד?",
+          "acceptedAnswer": { "@type": "Answer", "text": "אני עובד בעיקר בגליל המערבי והסביבה — הרחבות ביישובים ובקיבוצים, בנייני דירות ובתים פרטיים. לפרויקטים מחוץ לאזור, מוזמנים לפנות ונבדוק יחד." }
+        },
+        {
+          "@type": "Question",
+          "name": "כמה זמן לוקח לתכנן גינה?",
+          "acceptedAnswer": { "@type": "Answer", "text": "אחרי הפגישה בשטח, תוכנית מלאה נמסרת בדרך כלל תוך מספר שבועות — תלוי בגודל הגינה ובמורכבות השטח." }
+        },
+        {
+          "@type": "Question",
+          "name": "אפשר לקבל רק תכנון, בלי ביצוע?",
+          "acceptedAnswer": { "@type": "Answer", "text": "בהחלט. מסלול תוכנית 5,000 הוא תכנון מלא ומפורט שאפשר להעביר לכל קבלן מבצע — כולל תוכנית שלד, תוכנית שתילה עד רמת השתיל ותוכנית השקיה." }
+        },
+        {
+          "@type": "Question",
+          "name": "מתי הזמן הנכון לשתול?",
+          "acceptedAnswer": { "@type": "Answer", "text": "עונות המעבר — סתיו ואביב — הן הזמן הטוב ביותר לשתילה, כי הצמח נקלט בקלות לפני החום או הקור." }
+        },
+        {
+          "@type": "Question",
+          "name": "הגינה תצטרך הרבה מים?",
+          "acceptedAnswer": { "@type": "Answer", "text": "לא בהכרח. בחירת צמחייה שמתאימה לאקלים המקומי ולתנאי השטח, יחד עם השקיה מדויקת לפי אזורי צמחייה, מפחיתה משמעותית את צריכת המים." }
+        },
+        {
+          "@type": "Question",
+          "name": "אפשר לתכנן גינה על גג או מרפסת?",
+          "acceptedAnswer": { "@type": "Answer", "text": "כן. גינת גג או מרפסת דורשת התייחסות לעומסים, לניקוז, למצעים קלים ולצמחייה שמחזיקה בתנאי חשיפה קשים." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+
+</html>

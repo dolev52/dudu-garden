@@ -1,0 +1,675 @@
+{
+ "hero-1": {
+  "sizes": [
+   {
+    "file": "hero-1-640.webp",
+    "w": 640,
+    "h": 853
+   },
+   {
+    "file": "hero-1-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_9616.JPG"
+ },
+ "hero-2": {
+  "sizes": [
+   {
+    "file": "hero-2-640.webp",
+    "w": 640,
+    "h": 854
+   }
+  ],
+  "ratio": 0.7496,
+  "source": "IMG_2660.JPEG"
+ },
+ "hero-3": {
+  "sizes": [
+   {
+    "file": "hero-3-640.webp",
+    "w": 640,
+    "h": 853
+   },
+   {
+    "file": "hero-3-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_9672.JPG"
+ },
+ "hero-4": {
+  "sizes": [
+   {
+    "file": "hero-4-640.webp",
+    "w": 640,
+    "h": 853
+   },
+   {
+    "file": "hero-4-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "76546597-0A45-4008-ABA7-68C9901782CB.jpg"
+ },
+ "hero-5": {
+  "sizes": [
+   {
+    "file": "hero-5-640.webp",
+    "w": 640,
+    "h": 853
+   },
+   {
+    "file": "hero-5-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_2445.JPEG"
+ },
+ "hero-6": {
+  "sizes": [
+   {
+    "file": "hero-6-640.webp",
+    "w": 640,
+    "h": 853
+   },
+   {
+    "file": "hero-6-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_9615.JPG"
+ },
+ "about-portrait": {
+  "sizes": [
+   {
+    "file": "about-portrait-700.webp",
+    "w": 700,
+    "h": 875
+   },
+   {
+    "file": "about-portrait-1100.webp",
+    "w": 1100,
+    "h": 1375
+   }
+  ],
+  "ratio": 0.8,
+  "source": "IMG_9258.JPG"
+ },
+ "strelitzia-flagstone": {
+  "sizes": [
+   {
+    "file": "strelitzia-flagstone-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "strelitzia-flagstone-1000.webp",
+    "w": 1000,
+    "h": 1333
+   },
+   {
+    "file": "strelitzia-flagstone-1600.webp",
+    "w": 1600,
+    "h": 2133
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_9614.JPG"
+ },
+ "roses-sand-circle": {
+  "sizes": [
+   {
+    "file": "roses-sand-circle-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "roses-sand-circle-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "roses-sand-circle-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_9609.JPG"
+ },
+ "paver-path-border": {
+  "sizes": [
+   {
+    "file": "paver-path-border-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "paver-path-border-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "paver-path-border-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_9617.JPG"
+ },
+ "rose-path": {
+  "sizes": [
+   {
+    "file": "rose-path-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "rose-path-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "rose-path-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_9606.JPG"
+ },
+ "purple-border": {
+  "sizes": [
+   {
+    "file": "purple-border-600.webp",
+    "w": 600,
+    "h": 338
+   },
+   {
+    "file": "purple-border-1000.webp",
+    "w": 1000,
+    "h": 562
+   },
+   {
+    "file": "purple-border-1600.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "ratio": 1.7778,
+  "source": "7B8FC5FA-E77D-4136-8024-B999CD25C8D5.jpg"
+ },
+ "roses-bougainvillea": {
+  "sizes": [
+   {
+    "file": "roses-bougainvillea-600.webp",
+    "w": 600,
+    "h": 1067
+   },
+   {
+    "file": "roses-bougainvillea-1000.webp",
+    "w": 1000,
+    "h": 1778
+   },
+   {
+    "file": "roses-bougainvillea-1600.webp",
+    "w": 1600,
+    "h": 2844
+   }
+  ],
+  "ratio": 0.5625,
+  "source": "BA5B56CF-E7B7-457A-8AAD-0991DFBDE6CC.jpg"
+ },
+ "yellow-strelitzia": {
+  "sizes": [
+   {
+    "file": "yellow-strelitzia-600.webp",
+    "w": 600,
+    "h": 1067
+   },
+   {
+    "file": "yellow-strelitzia-1000.webp",
+    "w": 1000,
+    "h": 1778
+   },
+   {
+    "file": "yellow-strelitzia-1600.webp",
+    "w": 1600,
+    "h": 2844
+   }
+  ],
+  "ratio": 0.5625,
+  "source": "4223858A-1C85-4DAF-ABA1-6D65899E172B.jpg"
+ },
+ "strelitzia-stone-path": {
+  "sizes": [
+   {
+    "file": "strelitzia-stone-path-600.webp",
+    "w": 600,
+    "h": 338
+   },
+   {
+    "file": "strelitzia-stone-path-1000.webp",
+    "w": 1000,
+    "h": 562
+   },
+   {
+    "file": "strelitzia-stone-path-1600.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "ratio": 1.7778,
+  "source": "F06079ED-0B13-4C4F-8AED-BFD50D53C45E.jpg"
+ },
+ "wall-flower-border": {
+  "sizes": [
+   {
+    "file": "wall-flower-border-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "wall-flower-border-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "wall-flower-border-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_9607.JPG"
+ },
+ "side-path-roses": {
+  "sizes": [
+   {
+    "file": "side-path-roses-600.webp",
+    "w": 600,
+    "h": 1067
+   },
+   {
+    "file": "side-path-roses-1000.webp",
+    "w": 1000,
+    "h": 1778
+   },
+   {
+    "file": "side-path-roses-1600.webp",
+    "w": 1600,
+    "h": 2844
+   }
+  ],
+  "ratio": 0.5625,
+  "source": "06FAD46B-BDA8-473B-B1D9-E6A2317BE33A.jpg"
+ },
+ "flagstone-grass-joint": {
+  "sizes": [
+   {
+    "file": "flagstone-grass-joint-600.webp",
+    "w": 600,
+    "h": 338
+   },
+   {
+    "file": "flagstone-grass-joint-1000.webp",
+    "w": 1000,
+    "h": 563
+   },
+   {
+    "file": "flagstone-grass-joint-1600.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "ratio": 1.7774,
+  "source": "IMG_2661.JPEG"
+ },
+ "colour-mass-bed": {
+  "sizes": [
+   {
+    "file": "colour-mass-bed-600.webp",
+    "w": 600,
+    "h": 338
+   },
+   {
+    "file": "colour-mass-bed-1000.webp",
+    "w": 1000,
+    "h": 563
+   },
+   {
+    "file": "colour-mass-bed-1600.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "ratio": 1.7774,
+  "source": "IMG_2663.JPEG"
+ },
+ "colour-bed-wide": {
+  "sizes": [
+   {
+    "file": "colour-bed-wide-600.webp",
+    "w": 600,
+    "h": 1067
+   },
+   {
+    "file": "colour-bed-wide-1000.webp",
+    "w": 1000,
+    "h": 1778
+   },
+   {
+    "file": "colour-bed-wide-1600.webp",
+    "w": 1600,
+    "h": 2844
+   }
+  ],
+  "ratio": 0.5625,
+  "source": "IMG_2664.JPEG"
+ },
+ "patio-border": {
+  "sizes": [
+   {
+    "file": "patio-border-600.webp",
+    "w": 600,
+    "h": 338
+   },
+   {
+    "file": "patio-border-1000.webp",
+    "w": 1000,
+    "h": 563
+   },
+   {
+    "file": "patio-border-1600.webp",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "ratio": 1.7774,
+  "source": "IMG_2768.JPEG"
+ },
+ "nasturtium-daisies": {
+  "sizes": [
+   {
+    "file": "nasturtium-daisies-600.webp",
+    "w": 600,
+    "h": 1067
+   },
+   {
+    "file": "nasturtium-daisies-1000.webp",
+    "w": 1000,
+    "h": 1778
+   },
+   {
+    "file": "nasturtium-daisies-1600.webp",
+    "w": 1600,
+    "h": 2844
+   }
+  ],
+  "ratio": 0.5625,
+  "source": "F310B889-2487-4731-863F-4ADA0C62CF85.jpg"
+ },
+ "geranium-planter": {
+  "sizes": [
+   {
+    "file": "geranium-planter-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "geranium-planter-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "geranium-planter-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_4826.JPEG"
+ },
+ "cascade-planters": {
+  "sizes": [
+   {
+    "file": "cascade-planters-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "cascade-planters-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "cascade-planters-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_4827.JPEG"
+ },
+ "amaryllis-planter": {
+  "sizes": [
+   {
+    "file": "amaryllis-planter-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "amaryllis-planter-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_2653-1.JPEG"
+ },
+ "deck-planter-grass": {
+  "sizes": [
+   {
+    "file": "deck-planter-grass-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "deck-planter-grass-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_2662.JPEG"
+ },
+ "givati-bamboo-fence": {
+  "sizes": [
+   {
+    "file": "givati-bamboo-fence-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "givati-bamboo-fence-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "WhatsApp Image 2026-05-19 at 23.52.10.jpeg"
+ },
+ "givati-hill-view": {
+  "sizes": [
+   {
+    "file": "givati-hill-view-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "givati-hill-view-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "WhatsApp Image 2026-05-19 at 23.52.11 (2).jpeg"
+ },
+ "koppel-dusk-beds": {
+  "sizes": [
+   {
+    "file": "koppel-dusk-beds-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "koppel-dusk-beds-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_1963.JPEG"
+ },
+ "koppel-path-flowers": {
+  "sizes": [
+   {
+    "file": "koppel-path-flowers-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "koppel-path-flowers-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "koppel-path-flowers-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_1965.JPEG"
+ },
+ "ba-curved-path-before": {
+  "sizes": [
+   {
+    "file": "ba-curved-path-before-900.webp",
+    "w": 900,
+    "h": 675
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "a838aeb0.jpg"
+ },
+ "ba-curved-path-after": {
+  "sizes": [
+   {
+    "file": "ba-curved-path-after-900.webp",
+    "w": 900,
+    "h": 675
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "f2c87fe3.jpg"
+ },
+ "ba-stone-steps-before": {
+  "sizes": [
+   {
+    "file": "ba-stone-steps-before-900.webp",
+    "w": 900,
+    "h": 675
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "1177f3ed.jpg"
+ },
+ "ba-stone-steps-after": {
+  "sizes": [
+   {
+    "file": "ba-stone-steps-after-900.webp",
+    "w": 900,
+    "h": 675
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "33ea6e43.jpg"
+ },
+ "ba-side-strip-before": {
+  "sizes": [
+   {
+    "file": "ba-side-strip-before-900.webp",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "file": "ba-side-strip-before-1500.webp",
+    "w": 1500,
+    "h": 1125
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "0f71e9ad.jpg"
+ },
+ "ba-side-strip-after": {
+  "sizes": [
+   {
+    "file": "ba-side-strip-after-900.webp",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "file": "ba-side-strip-after-1500.webp",
+    "w": 1500,
+    "h": 1125
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "5c8acaca.jpg"
+ },
+ "ba-deck-bed-before": {
+  "sizes": [
+   {
+    "file": "ba-deck-bed-before-900.webp",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "file": "ba-deck-bed-before-1500.webp",
+    "w": 1500,
+    "h": 1125
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "24c7960a.jpg"
+ },
+ "ba-deck-bed-after": {
+  "sizes": [
+   {
+    "file": "ba-deck-bed-after-900.webp",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "file": "ba-deck-bed-after-1500.webp",
+    "w": 1500,
+    "h": 1125
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "1e9a9d14.jpg"
+ }
+}
