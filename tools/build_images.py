@@ -1,0 +1,146 @@
+# -*- coding: utf-8 -*-
+"""Resize + WebP-encode the selected source photos into assets/img/.
+
+Every photo appears in exactly ONE section of the site. The hero, the about
+portrait, the gallery and the before/after pairs draw from disjoint sets of
+source files — see verify_unique.py, which fails the build if that is violated.
+"""
+import os, json
+from PIL import Image, ImageOps, ImageFilter
+import pillow_heif
+pillow_heif.register_heif_opener()
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
+# Source photos live outside the repo (too large, never published).
+# Default: a sibling folder of the repo; override with DUDU_PHOTOS_DIR.
+SRC = os.environ.get('DUDU_PHOTOS_DIR',
+                     os.path.join(os.path.dirname(ROOT), 'דוד דהאן עיצוב גינות')).replace(os.sep, '/')
+OUT = os.path.join(ROOT, 'assets', 'img')
+
+GIV = SRC + '/גינת משפחת גבעתי . מנות'
+BEF = GIV + '/לפני תכנון ולפני שתילות'
+APR = GIV + '/בגמר השתילות  04-2025'
+MO5 = GIV + '/5 חודשים לאחר שתילה 09-2029'
+DRV = SRC + '/drive-download-20260705T112603Z-3-001'
+KOP = SRC + '/גינת משפחת קופל  ק. כברי/לאחר שתילה'
+
+
+def W(name):
+    return f'{APR}/WhatsApp Image 2026-05-19 at {name}.jpeg'
+
+
+def M(name):
+    return f'{MO5}/WhatsApp Image 2026-05-19 at {name}.jpeg'
+
+
+# ── HERO — exclusive to the filmstrip ────────────────────────────────────────
+HERO = [
+    ('hero-1', f'{DRV}/IMG_9616.JPG'),
+    ('hero-2', f'{SRC}/IMG_2660.JPEG'),
+    ('hero-3', f'{DRV}/IMG_9672.JPG'),
+    ('hero-4', f'{DRV}/76546597-0A45-4008-ABA7-68C9901782CB.jpg'),
+    ('hero-5', f'{KOP}/IMG_2445.JPEG'),
+    ('hero-6', f'{DRV}/IMG_9615.JPG'),
+]
+
+# ── ABOUT — exclusive ────────────────────────────────────────────────────────
+PORTRAIT = [('about-portrait', f'{DRV}/IMG_9258.JPG')]
+
+# ── GALLERY — exclusive; every entry a distinct scene ────────────────────────
+GALLERY = [
+    ('strelitzia-flagstone', f'{DRV}/IMG_9614.JPG'),
+    ('roses-sand-circle',    f'{DRV}/IMG_9609.JPG'),
+    ('paver-path-border',    f'{DRV}/IMG_9617.JPG'),
+    ('rose-path',            f'{DRV}/IMG_9606.JPG'),
+    # IMG_9612 (wall vines) deliberately NOT used here: it is a burst frame of
+    # IMG_9611, which is the "after" of the ba-wall-strip comparison.
+    ('purple-border',        f'{DRV}/7B8FC5FA-E77D-4136-8024-B999CD25C8D5.jpg'),
+    ('roses-bougainvillea',  f'{DRV}/BA5B56CF-E7B7-457A-8AAD-0991DFBDE6CC.jpg'),
+    ('yellow-strelitzia',    f'{DRV}/4223858A-1C85-4DAF-ABA1-6D65899E172B.jpg'),
+    ('strelitzia-stone-path', f'{DRV}/F06079ED-0B13-4C4F-8AED-BFD50D53C45E.jpg'),
+    ('wall-flower-border',   f'{DRV}/IMG_9607.JPG'),
+    ('side-path-roses',      f'{DRV}/06FAD46B-BDA8-473B-B1D9-E6A2317BE33A.jpg'),
+
+    ('flagstone-grass-joint', f'{SRC}/IMG_2661.JPEG'),
+    ('colour-mass-bed',      f'{SRC}/IMG_2663.JPEG'),
+    ('colour-bed-wide',      f'{SRC}/IMG_2664.JPEG'),
+    ('patio-border',         f'{SRC}/IMG_2768.JPEG'),
+    ('nasturtium-daisies',   f'{SRC}/F310B889-2487-4731-863F-4ADA0C62CF85.jpg'),
+    ('geranium-planter',     f'{SRC}/IMG_4826.JPEG'),
+    ('cascade-planters',     f'{SRC}/IMG_4827.JPEG'),
+    ('amaryllis-planter',    f'{SRC}/IMG_2653-1.JPEG'),
+    ('deck-planter-grass',   f'{SRC}/IMG_2662.JPEG'),
+
+    ('givati-bamboo-fence',  M('23.52.10')),
+    ('givati-hill-view',     M('23.52.11 (2)')),
+
+    ('koppel-dusk-beds',     f'{KOP}/IMG_1963.JPEG'),
+    ('koppel-path-flowers',  f'{KOP}/IMG_1965.JPEG'),
+]
+
+# ── BEFORE / AFTER — exclusive; verified same viewpoint ──────────────────────
+PAIRS = [
+    ('ba-curved-path',  f'{BEF}/WhatsApp Image 2026-05-19 at 23.39.43.jpeg', M('23.52.11 (5)')),
+    ('ba-house-bed',    f'{BEF}/WhatsApp Image 2026-05-19 at 23.39.42.jpeg', M('23.52.11 (1)')),
+    ('ba-stone-steps',  W('23.42.53'), M('23.52.11 (4)')),
+    ('ba-side-strip',   W('23.43.02'), M('23.52.11 (3)')),
+    ('ba-stepping',     f'{DRV}/IMG_9689.JPG', f'{DRV}/IMG_9613.JPG'),
+    ('ba-wall-strip',   f'{DRV}/IMG_9661.JPG', f'{DRV}/IMG_9611.JPG'),
+]
+
+os.makedirs(OUT, exist_ok=True)
+manifest = {}
+
+
+def load(path):
+    return ImageOps.exif_transpose(Image.open(path)).convert('RGB')
+
+
+def emit(slug, path, widths, ratio=None):
+    im = load(path)
+    if ratio:
+        tw, th = ratio
+        target = tw / th
+        w, h = im.size
+        if w / h > target:
+            nw = int(h * target)
+            im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+        else:
+            nh = int(w / target)
+            top = int((h - nh) * 0.35)          # bias slightly above centre
+            im = im.crop((0, top, w, top + nh))
+
+    out = []
+    for wd in widths:
+        # Never upscale: a slug only gets the widths its source can support.
+        # The markup is generated from this manifest, so it cannot reference
+        # a file that was skipped here.
+        if wd > im.width and out:
+            continue
+        eff = min(wd, im.width) if out else wd
+        r = im.resize((eff, max(1, round(im.height * eff / im.width))), Image.LANCZOS)
+        fn = f'{slug}-{eff}.webp'
+        r.save(os.path.join(OUT, fn), 'WEBP', quality=76, method=6)
+        out.append({'file': fn, 'w': eff, 'h': r.height})
+
+    manifest[slug] = {'sizes': out, 'ratio': round(im.width / im.height, 4),
+                      'source': os.path.basename(path)}
+    return out
+
+
+for slug, p in HERO:
+    emit(slug, p, [640, 1000], ratio=(3, 4))
+for slug, p in PORTRAIT:
+    emit(slug, p, [700, 1100], ratio=(4, 5))
+for slug, p in GALLERY:
+    emit(slug, p, [600, 1000, 1600])
+for slug, b, a in PAIRS:
+    emit(slug + '-before', b, [900, 1500], ratio=(4, 3))
+    emit(slug + '-after',  a, [900, 1500], ratio=(4, 3))
+
+with open(os.path.join(OUT, 'manifest.json'), 'w', encoding='utf-8') as f:
+    json.dump(manifest, f, ensure_ascii=False, indent=1)
+
+total = sum(os.path.getsize(os.path.join(OUT, f))
+            for f in os.listdir(OUT) if f.endswith('.webp'))
+print(f'{len(manifest)} slugs, {len(os.listdir(OUT))} files, {total/1e6:.1f} MB')
