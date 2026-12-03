@@ -276,7 +276,7 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
 }
 
 .brand { display: flex; align-items: center; gap: 0.7rem; flex: none; }
-.brand__mark { inline-size: 56px; block-size: 56px; flex: none; border-radius: 50%; }
+.brand__mark { inline-size: 38px; block-size: 38px; flex: none; border-radius: 50%; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand__text b { font-family: var(--serif); font-size: 1.22rem; font-weight: 700; color: var(--forest); }
 .brand__text span {
@@ -500,7 +500,6 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
 /* Mobile-only round chevron, in flow below the panel (replaces .hero__scroll) */
 .hero__next { display: none; }
 @media (max-width: 700px) {
-  .brand__mark { inline-size: 46px; block-size: 46px; }
   .hero__scroll { display: none; }
   .hero__next {
     display: flex;

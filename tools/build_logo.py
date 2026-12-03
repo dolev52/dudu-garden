@@ -9,7 +9,7 @@ Sources live OUTSIDE the repo, in a sibling `brand/` folder of the repo
   logo-dddb-original.webp square original; the tree-only favicon is cropped from it
 
 Outputs (all committed):
-  assets/img/logo-56.webp, logo-112.webp   header mark, 1x / 2x
+  assets/img/logo-38.webp, logo-76.webp   header mark (tree only), 1x / 2x
   assets/img/logo-dddb-512.png             JSON-LD `logo`
   assets/img/favicon-32.png                tree in a circle, transparent corners
   assets/img/apple-touch-icon.png          180x180, opaque square
@@ -53,8 +53,8 @@ def main():
             raise SystemExit(f'missing source: {p}\n(set DUDU_BRAND_DIR to the brand folder)')
     circle = Image.open(CIRCLE_SRC).convert('RGBA')
 
-    for px in (56, 112):
-        circle.resize((px, px), Image.LANCZOS).save(
+    for px in (38, 76):  # header mark: tree-only circle, same art as the favicon
+        tree_circle(px).save(
             os.path.join(OUT, f'logo-{px}.webp'), 'WEBP', quality=88, method=6)
     # 256-colour palette keeps the 512px PNG small; the art is flat line work.
     circle.resize((512, 512), Image.LANCZOS).quantize(
