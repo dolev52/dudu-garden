@@ -5,7 +5,7 @@ Every photo appears in exactly ONE section of the site. The hero, the about
 portrait, the gallery and the before/after pairs draw from disjoint sets of
 source files — see verify_unique.py, which fails the build if that is violated.
 """
-import os, json
+import os, sys, json
 from PIL import Image, ImageOps, ImageFilter
 import pillow_heif
 pillow_heif.register_heif_opener()
@@ -128,15 +128,47 @@ def emit(slug, path, widths, ratio=None):
     return out
 
 
-for slug, p in HERO:
-    emit(slug, p, [640, 1000], ratio=(3, 4))
-for slug, p in PORTRAIT:
-    emit(slug, p, [700, 1100], ratio=(4, 5))
-for slug, p in GALLERY:
-    emit(slug, p, [600, 1000, 1600])
-for slug, b, a in PAIRS:
-    emit(slug + '-before', b, [900, 1500], ratio=(4, 3))
-    emit(slug + '-after',  a, [900, 1500], ratio=(4, 3))
+# Usage: build_images.py [--only hero,about,gallery,pairs,og]
+# With --only, the existing manifest.json is kept and only those slugs are
+# rebuilt (so a partial rebuild never rewrites unrelated photos).
+only = None
+if '--only' in sys.argv:
+    only = set(sys.argv[sys.argv.index('--only') + 1].split(','))
+    with open(os.path.join(OUT, 'manifest.json'), encoding='utf-8') as f:
+        manifest = json.load(f)
+
+
+def want(part):
+    return only is None or part in only
+
+
+# Hero cells are ~30vw wide (max 360px) so 320/480 serve phones; 640/1000 serve
+# desktop and high-DPR screens. The browser picks via `sizes` (see app.js).
+if want('hero'):
+    for slug, p in HERO:
+        emit(slug, p, [320, 480, 640, 1000], ratio=(3, 4))
+if want('about'):
+    for slug, p in PORTRAIT:
+        emit(slug, p, [700, 1100], ratio=(4, 5))
+if want('gallery'):
+    for slug, p in GALLERY:
+        emit(slug, p, [600, 1000, 1600])
+if want('pairs'):
+    for slug, b, a in PAIRS:
+        emit(slug + '-before', b, [900, 1500], ratio=(4, 3))
+        emit(slug + '-after',  a, [900, 1500], ratio=(4, 3))
+
+# ── OG share image: 1200x630 JPG (WebP is not rendered by some scrapers) ─────
+OG_SOURCE = dict(GALLERY)['colour-mass-bed']
+if want('og'):
+    im = load(OG_SOURCE)
+    tw, th = 1200, 630
+    w, h = im.size
+    nh = round(w * th / tw)                      # crop to 1.905:1 around centre
+    top = max(0, (h - nh) // 2)
+    im = im.crop((0, top, w, top + min(nh, h))).resize((tw, th), Image.LANCZOS)
+    im.save(os.path.join(OUT, 'og-1200x630.jpg'), 'JPEG', quality=82,
+            optimize=True, progressive=True)
 
 with open(os.path.join(OUT, 'manifest.json'), 'w', encoding='utf-8') as f:
     json.dump(manifest, f, ensure_ascii=False, indent=1)
