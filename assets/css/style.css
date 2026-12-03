@@ -468,6 +468,10 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
   color: var(--ink-soft);
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+/* Always stack on phones: avoids a 1-row/2-row flip when the web font swaps in (CLS). */
+@media (max-width: 480px) {
+  .hero__actions { flex-direction: column; align-items: flex-start; }
+}
 
 .hero__scroll {
   position: absolute;
