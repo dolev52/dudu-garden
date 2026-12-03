@@ -642,6 +642,7 @@
       if (!validate()) return;
 
       var body = buildMessage();
+      document.dispatchEvent(new CustomEvent('dudu-lead', { detail: channel }));
 
       if (channel === 'email') {
         window.location.href = 'mailto:' + EMAIL +
@@ -671,6 +672,187 @@
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+
+  /* ═══════════════ COOKIE CONSENT (T-006) ═══════════════
+     Stores `dudu-consent` = {v:'granted'|'denied', t:<ISO time>} in localStorage.
+     Nothing third-party loads here. T-007 hooks in via window.duduConsent:
+       duduConsent.get()          -> 'granted' | 'denied' | null
+       duduConsent.onGranted(cb)  -> cb runs once consent is (or already was) granted
+     A 'dudu-consent-change' event (detail: 'granted' | 'denied') also fires on every
+     choice so a later withdrawal can be handled. If storage throws, the choice lives
+     in memory only: the banner shows again next visit and nothing loads without a click. */
+  (function consent() {
+    var KEY = 'dudu-consent';
+    var queue = [];
+    var lastOpener = null;
+
+    var read = function () {
+      try {
+        var raw = window.localStorage.getItem(KEY);
+        if (!raw) return null;
+        var v = JSON.parse(raw).v;
+        return v === 'granted' || v === 'denied' ? v : null;
+      } catch (e) { return null; }
+    };
+    var write = function (v) {
+      try {
+        window.localStorage.setItem(KEY, JSON.stringify({ v: v, t: new Date().toISOString() }));
+      } catch (e) { /* storage unavailable: keep the choice in memory only */ }
+    };
+    var run = function (cb) {
+      try { cb(); } catch (e) { /* a faulty callback must not break the others */ }
+    };
+
+    var state = read(); // 'granted' | 'denied' | null
+
+    window.duduConsent = {
+      get: function () { return state; },
+      onGranted: function (cb) {
+        if (typeof cb !== 'function') return;
+        if (state === 'granted') run(cb);
+        else queue.push(cb);
+      }
+    };
+
+    var bar = $('#consent');
+    if (!bar) return;
+
+    var show = function (focusFirst) {
+      bar.hidden = false;
+      if (focusFirst) {
+        var first = bar.querySelector('[data-consent]');
+        if (first) first.focus();
+      }
+    };
+
+    var choose = function (v) {
+      var prev = state;
+      state = v;
+      write(v);
+      bar.hidden = true;
+      if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+      lastOpener = null;
+      document.dispatchEvent(new CustomEvent('dudu-consent-change', { detail: v }));
+      if (v === 'granted' && prev !== 'granted') {
+        var cbs = queue;
+        queue = [];
+        cbs.forEach(run);
+      }
+    };
+
+    $$('[data-consent]', bar).forEach(function (b) {
+      b.addEventListener('click', function () { choose(b.getAttribute('data-consent')); });
+    });
+    $$('[data-consent-open]').forEach(function (b) {
+      b.addEventListener('click', function () { lastOpener = b; show(true); });
+    });
+
+    if (state === null) show(false);
+  })();
+
+  /* ═══════════════ GOOGLE ANALYTICS 4 (T-007) ═══════════════
+     Config: window.DUDU_CONFIG.gaId (inline script in index.html / privacy.html).
+     Empty gaId -> GA is never loaded. gtag.js is injected only after consent is
+     'granted', async, and (when consent was already stored) after the page `load`
+     event + idle time so it cannot compete with LCP. Withdrawal sets the official
+     `ga-disable-<ID>` flag, stops our event pushes and removes _ga / _ga_* cookies;
+     later visits never load the script because onGranted never fires. */
+  (function analytics() {
+    var cfg = window.DUDU_CONFIG || {};
+    var ID = typeof cfg.gaId === 'string' ? cfg.gaId.trim() : '';
+    if (!/^G-[A-Z0-9]+$/.test(ID) || !window.duduConsent) return;
+
+    var DISABLE = 'ga-disable-' + ID;
+    var injected = false;
+    var scheduled = false;
+
+    var allowed = function () {
+      return window.duduConsent.get() === 'granted' && window[DISABLE] !== true;
+    };
+
+    // GA's own queue shape: gtag() must push `arguments`, not an array.
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+    var inject = function () {
+      if (injected || !allowed()) return;
+      injected = true;
+      window.gtag('js', new Date());
+      window.gtag('config', ID, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      var el = document.createElement('script');
+      el.async = true;
+      el.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
+      document.head.appendChild(el);
+    };
+
+    var schedule = function () {
+      if (injected || scheduled) return;
+      scheduled = true;
+      var go = function () {
+        // 2.5s after `load`, then idle: keeps gtag.js parse/eval out of the
+        // render and interactivity window the page is measured on.
+        window.setTimeout(function () {
+          if ('requestIdleCallback' in window) window.requestIdleCallback(inject, { timeout: 2000 });
+          else inject();
+        }, 2500);
+      };
+      if (document.readyState === 'complete') go();
+      else window.addEventListener('load', go, { once: true });
+    };
+
+    var clearCookies = function () {
+      var names = document.cookie.split(';').map(function (c) {
+        return c.split('=')[0].trim();
+      }).filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0; });
+      var host = window.location.hostname.split('.');
+      var domains = [''];
+      for (var i = 0; i < host.length - 1; i++) domains.push('; domain=.' + host.slice(i).join('.'));
+      domains.push('; domain=' + window.location.hostname);
+      names.forEach(function (n) {
+        domains.forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d + '; SameSite=Lax';
+        });
+      });
+    };
+
+    var track = function (name, params) {
+      if (!allowed()) return;
+      window.gtag('event', name, params || {});
+    };
+
+    window.duduConsent.onGranted(function () {
+      window[DISABLE] = false;
+      schedule();
+    });
+
+    document.addEventListener('dudu-consent-change', function (e) {
+      if (e.detail === 'denied') {
+        window[DISABLE] = true;
+        clearCookies();
+      } else if (e.detail === 'granted') {
+        // re-grant in the same page session after a withdrawal
+        window[DISABLE] = false;
+        schedule();
+      }
+    });
+
+    // Lead events: delegated so the floating button and every tel:/wa.me link are covered.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (/^tel:/i.test(href)) track('click_phone');
+      else if (/^https?:\/\/wa\.me\//i.test(href)) track('click_whatsapp');
+    });
+
+    // Contact form: the form code dispatches this after validation succeeds.
+    document.addEventListener('dudu-lead', function (e) {
+      track('generate_lead', { method: e.detail === 'email' ? 'email' : 'whatsapp' });
+    });
   })();
 
   /* ═══════════════ YEAR ═══════════════ */

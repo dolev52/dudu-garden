@@ -1241,6 +1241,84 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
 .wa-float svg { inline-size: 30px; block-size: 30px; }
 
 /* =========================================================
+   COOKIE CONSENT BAR  (T-006)
+   Overlays the page (fixed) so it never shifts layout (CLS 0).
+   --clay is decorative: used for the top accent only. The primary
+   button uses .btn--primary (--clay-solid) so white text passes AA.
+   ========================================================= */
+.consent {
+  position: fixed;
+  inset-block-end: 12px;
+  inset-inline: 12px;
+  z-index: 130; /* above .wa-float (90) and .nav (110) */
+  max-inline-size: 34rem;
+  margin-inline: auto; /* centred on wide screens; fills the inset on phones */
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--ivory);
+  color: var(--ink);
+  border-block-start: 3px solid var(--clay);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-lg), 0 0 0 1px rgba(47, 58, 44, 0.08);
+}
+.consent[hidden] { display: none; }
+.consent__title {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  margin-block-end: 0.3rem;
+}
+.consent__text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.consent__text a {
+  color: var(--clay-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.consent__text a:hover { color: var(--forest); }
+.consent__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-block-start: 1rem;
+}
+.consent__actions .btn {
+  padding-block: 0.8rem;
+  padding-inline: 0.75rem;
+  min-block-size: 48px;
+  inline-size: 100%;
+}
+.consent__actions .btn:hover { transform: none; }
+
+/* footer button that reopens the bar: looks like the neighbouring links */
+.linklike {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.linklike:hover { color: var(--peach); }
+.footer .linklike:focus-visible { outline-color: var(--peach); }
+
+/* legal page */
+.legal { padding-block: calc(var(--nav-h) + clamp(32px, 6vw, 72px)) clamp(56px, 9vw, 110px); }
+.legal__body { max-inline-size: 46rem; }
+.legal h1 { font-size: clamp(2rem, 4.6vw, 3rem); margin-block-end: 0.6rem; }
+.legal h2 { font-size: 1.4rem; margin-block: 2.2rem 0.6rem; }
+.legal p, .legal li { color: var(--ink-soft); }
+.legal p + p { margin-block-start: 0.8rem; }
+.legal ul { list-style: disc; padding-inline-start: 1.4rem; margin-block-start: 0.6rem; }
+.legal li + li { margin-block-start: 0.35rem; }
+.legal a:not(.btn) { color: var(--clay-deep); text-decoration: underline; text-underline-offset: 3px; }
+.legal__meta { font-size: 0.9rem; color: var(--ink-soft); }
+.legal table { inline-size: 100%; border-collapse: collapse; margin-block-start: 0.8rem; font-size: 0.95rem; }
+.legal th, .legal td { text-align: start; padding: 0.6rem 0.75rem; border-block-end: 1px solid rgba(47, 58, 44, 0.15); vertical-align: top; color: var(--ink-soft); }
+.legal th { color: var(--forest); font-weight: 700; }
+.legal__table-wrap { overflow-x: auto; }
+
+/* =========================================================
    LIGHTBOX
    ========================================================= */
 .lightbox {
@@ -1353,7 +1431,7 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
    PRINT
    ========================================================= */
 @media print {
-  .nav, .wa-float, .progress, .hero__strip, .lightbox, .filters, .hero__scroll { display: none !important; }
+  .nav, .wa-float, .consent, .progress, .hero__strip, .lightbox, .filters, .hero__scroll { display: none !important; }
   body { background: #fff; color: #000; }
   .section { padding-block: 1.5rem; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
