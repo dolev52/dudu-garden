@@ -869,6 +869,109 @@
     });
   })();
 
+  /* ═══════════════ META PIXEL (T-011) ═══════════════
+     Config: window.DUDU_CONFIG.metaPixelId. Empty -> never loaded. fbevents.js is
+     injected only after consent is 'granted', on the same schedule as GA (after `load`
+     + idle). No <noscript> pixel and no Advanced Matching: no personal data goes to Meta.
+     Withdrawal: fbq('consent','revoke'), our events stop, _fbp / _fbc are removed;
+     later visits never load the script because onGranted never fires. */
+  (function metaPixel() {
+    var cfg = window.DUDU_CONFIG || {};
+    var ID = typeof cfg.metaPixelId === 'string' ? cfg.metaPixelId.trim() : '';
+    if (!/^[0-9]{10,20}$/.test(ID) || !window.duduConsent) return;
+
+    var injected = false;
+    var scheduled = false;
+    var disabled = false;
+
+    var allowed = function () {
+      return window.duduConsent.get() === 'granted' && !disabled;
+    };
+
+    // Same queue stub the vendor snippet creates, without its unconditional load.
+    if (!window.fbq) {
+      var n = window.fbq = function () {
+        if (n.callMethod) n.callMethod.apply(n, arguments);
+        else n.queue.push(arguments);
+      };
+      if (!window._fbq) window._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+    }
+
+    var inject = function () {
+      if (injected || !allowed()) return;
+      injected = true;
+      window.fbq('init', ID);
+      window.fbq('track', 'PageView');
+      var el = document.createElement('script');
+      el.async = true;
+      el.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(el);
+    };
+
+    var schedule = function () {
+      if (injected || scheduled) return;
+      scheduled = true;
+      var go = function () {
+        window.setTimeout(function () {
+          if ('requestIdleCallback' in window) window.requestIdleCallback(inject, { timeout: 2000 });
+          else inject();
+        }, 2500);
+      };
+      if (document.readyState === 'complete') go();
+      else window.addEventListener('load', go, { once: true });
+    };
+
+    var clearCookies = function () {
+      var host = window.location.hostname.split('.');
+      var domains = [''];
+      for (var i = 0; i < host.length - 1; i++) domains.push('; domain=.' + host.slice(i).join('.'));
+      domains.push('; domain=' + window.location.hostname);
+      ['_fbp', '_fbc'].forEach(function (n) {
+        domains.forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d + '; SameSite=Lax';
+        });
+      });
+    };
+
+    var track = function (name, params) {
+      if (!allowed()) return;
+      if (params) window.fbq('track', name, params);
+      else window.fbq('track', name);
+    };
+
+    window.duduConsent.onGranted(function () {
+      disabled = false;
+      schedule();
+    });
+
+    document.addEventListener('dudu-consent-change', function (e) {
+      if (e.detail === 'denied') {
+        disabled = true;
+        if (injected) window.fbq('consent', 'revoke');
+        clearCookies();
+      } else if (e.detail === 'granted') {
+        disabled = false;
+        if (injected) window.fbq('consent', 'grant');
+        schedule();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (/^tel:/i.test(href) || /^https?:\/\/wa\.me\//i.test(href)) track('Contact');
+    });
+
+    document.addEventListener('dudu-lead', function (e) {
+      track('Lead', { method: e.detail === 'email' ? 'email' : 'whatsapp' });
+    });
+  })();
+
   /* ═══════════════ YEAR ═══════════════ */
   (function year() {
     var el = $('#year');
