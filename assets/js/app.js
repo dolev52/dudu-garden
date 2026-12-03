@@ -673,6 +673,83 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   })();
 
+  /* ═══════════════ COOKIE CONSENT (T-006) ═══════════════
+     Stores `dudu-consent` = {v:'granted'|'denied', t:<ISO time>} in localStorage.
+     Nothing third-party loads here. T-007 hooks in via window.duduConsent:
+       duduConsent.get()          -> 'granted' | 'denied' | null
+       duduConsent.onGranted(cb)  -> cb runs once consent is (or already was) granted
+     A 'dudu-consent-change' event (detail: 'granted' | 'denied') also fires on every
+     choice so a later withdrawal can be handled. If storage throws, the choice lives
+     in memory only: the banner shows again next visit and nothing loads without a click. */
+  (function consent() {
+    var KEY = 'dudu-consent';
+    var queue = [];
+    var lastOpener = null;
+
+    var read = function () {
+      try {
+        var raw = window.localStorage.getItem(KEY);
+        if (!raw) return null;
+        var v = JSON.parse(raw).v;
+        return v === 'granted' || v === 'denied' ? v : null;
+      } catch (e) { return null; }
+    };
+    var write = function (v) {
+      try {
+        window.localStorage.setItem(KEY, JSON.stringify({ v: v, t: new Date().toISOString() }));
+      } catch (e) { /* storage unavailable: keep the choice in memory only */ }
+    };
+    var run = function (cb) {
+      try { cb(); } catch (e) { /* a faulty callback must not break the others */ }
+    };
+
+    var state = read(); // 'granted' | 'denied' | null
+
+    window.duduConsent = {
+      get: function () { return state; },
+      onGranted: function (cb) {
+        if (typeof cb !== 'function') return;
+        if (state === 'granted') run(cb);
+        else queue.push(cb);
+      }
+    };
+
+    var bar = $('#consent');
+    if (!bar) return;
+
+    var show = function (focusFirst) {
+      bar.hidden = false;
+      if (focusFirst) {
+        var first = bar.querySelector('[data-consent]');
+        if (first) first.focus();
+      }
+    };
+
+    var choose = function (v) {
+      var prev = state;
+      state = v;
+      write(v);
+      bar.hidden = true;
+      if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+      lastOpener = null;
+      document.dispatchEvent(new CustomEvent('dudu-consent-change', { detail: v }));
+      if (v === 'granted' && prev !== 'granted') {
+        var cbs = queue;
+        queue = [];
+        cbs.forEach(run);
+      }
+    };
+
+    $$('[data-consent]', bar).forEach(function (b) {
+      b.addEventListener('click', function () { choose(b.getAttribute('data-consent')); });
+    });
+    $$('[data-consent-open]').forEach(function (b) {
+      b.addEventListener('click', function () { lastOpener = b; show(true); });
+    });
+
+    if (state === null) show(false);
+  })();
+
   /* ═══════════════ YEAR ═══════════════ */
   (function year() {
     var el = $('#year');
