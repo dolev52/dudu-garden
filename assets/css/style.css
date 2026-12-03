@@ -493,6 +493,32 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
   50% { opacity: 1; transform: scaleY(1); }
 }
 
+/* Mobile-only round chevron, in flow below the panel (replaces .hero__scroll) */
+.hero__next { display: none; }
+@media (max-width: 700px) {
+  .hero__scroll { display: none; }
+  .hero__next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 42px;
+    block-size: 42px;
+    margin-block-start: 1rem;
+    margin-inline: auto;
+    border-radius: 50%;
+    background: var(--ivory);
+    color: var(--moss);
+    border: 1px solid rgba(92, 106, 63, 0.3);
+    box-shadow: var(--sh-md);
+    animation: hint-bob 2.2s ease-in-out infinite;
+  }
+  .hero__next svg { inline-size: 22px; block-size: 22px; }
+}
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
 /* =========================================================
    STATS BAR
    ========================================================= */
@@ -1319,6 +1345,7 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
   }
   .hero__cell { scroll-snap-align: center; }
   .hero__scroll i { animation: none; }
+  .hero__next { animation: none; }
   .wa-float { transform: scale(1); }
 }
 
