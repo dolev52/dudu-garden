@@ -560,7 +560,7 @@
     if (!form) return;
 
     var WA_NUMBER = '972523373497';
-    var EMAIL = 'yozmayeruka@gmail.com';
+    var EMAIL = 'dddb1973@gmail.com';
 
     var fields = {
       name: { el: $('#f-name'), err: $('#e-name') },
