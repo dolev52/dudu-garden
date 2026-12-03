@@ -78,11 +78,40 @@ block = ('<script>window.__IMG=' +
                     ensure_ascii=False, separators=(',', ':')) +
          ';</script>')
 
-if 'window.__IMG=' in html:
-    html = re.sub(r'<script>window\.__IMG=.*?</script>', block, html, flags=re.S)
+if re.search(r'window\.__IMG\s*=', html):
+    html = re.sub(r'<script>window\.__IMG\s*=.*?</script>', lambda m: block, html, flags=re.S)
 else:
     html = html.replace('<script src="assets/js/app.js" defer></script>',
                         block + '\n<script src="assets/js/app.js" defer></script>')
+
+# ---- static hero cells: the first N cells are rendered into #heroStrip so the
+# browser discovers them from the HTML. app.js skips cells that already exist
+# and appends the rest (offscreen, lazy) plus the duplicate lap. ----
+import html as _h
+PRERENDER = 4
+slides = re.findall(r"\{ img: '(hero-\d+)',(?: lcp: true,)? alt: '([^']*)' \}", io.open(ROOT + '/assets/js/app.js', encoding='utf-8').read())
+lcp_re = re.search(r"img: '(hero-\d+)', lcp: true", io.open(ROOT + '/assets/js/app.js', encoding='utf-8').read()).group(1)
+hs = re.search(r"var HERO_SIZES = '([^']+)'", io.open(ROOT + '/assets/js/app.js', encoding='utf-8').read()).group(1)
+cells = []
+for slug, alt in slides[:PRERENDER]:
+    w, h = dims(slug)
+    prio = ' fetchpriority="high"' if slug == lcp_re else ''
+    cells.append(f'<div class="hero__cell"><img src="{smallest(slug)}" srcset="{srcset(slug)}" sizes="{hs}" '
+                 f'width="{w}" height="{h}" alt="{_h.escape(alt)}" decoding="async" loading="eager"{prio}></div>')
+html, n = re.subn(r'(<div class="hero__strip" id="heroStrip" aria-hidden="true">).*?(</div>\s*<div class="hero__scrim">)',
+                  lambda m: m.group(1) + ''.join(cells) + m.group(2), html, count=1, flags=re.S)
+assert n == 1, 'heroStrip not found'
+
+# ---- LCP preload: generated from app.js (the cell flagged `lcp: true`) so the
+# preload's imagesrcset/imagesizes always match what app.js renders ----
+appjs = io.open(ROOT + '/assets/js/app.js', encoding='utf-8').read()
+hero_sizes = re.search(r"var HERO_SIZES = '([^']+)'", appjs).group(1)
+lcp_slug = re.search(r"img: '(hero-\d+)', lcp: true", appjs).group(1)
+preload = (f'<link rel="preload" as="image" href="{smallest(lcp_slug)}" '
+           f'imagesrcset="{srcset(lcp_slug)}" imagesizes="{hero_sizes}" fetchpriority="high">')
+html, n = re.subn(r'<link rel="preload" as="image"[^>]*>', preload, html, count=1)
+assert n == 1, 'hero preload link not found in index.html'
+print('preload ->', lcp_slug)
 
 io.open(ROOT + '/index.html', 'w', encoding='utf-8').write(html)
 print('index.html:', fixed)

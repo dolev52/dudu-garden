@@ -1,5 +1,5 @@
 /* =========================================================
-   דוד דהן · תכנון גינות
+   דודו דוד דהאן · תכנון גינות
    Vanilla JS, no dependencies. Direction-agnostic throughout.
    ========================================================= */
 (function () {
@@ -37,9 +37,10 @@
   };
 
   /* ═══════════════ HERO FILMSTRIP ═══════════════ */
+  var HERO_SIZES = '(min-width: 1200px) 360px, 30vw';
   var HERO_SLIDES = [
     { img: 'hero-1', alt: 'סטרליציה צהובה פורחת לצד שביל אבן ומדשאה בגינה פרטית' },
-    { img: 'hero-2', alt: 'רחבת אבן טבעית עם מישקי דשא וערוגות פורחות' },
+    { img: 'hero-2', lcp: true, alt: 'רחבת אבן טבעית עם מישקי דשא וערוגות פורחות' },
     { img: 'hero-3', alt: 'ערוגת ורדים ופרחי גובה לאורך שביל אבן טבעית' },
     { img: 'hero-4', alt: 'מדשאה ירוקה עם גבול צמחייה כסופה ושביל אבן משתלב' },
     { img: 'hero-5', alt: 'שביל אבן טבעית בין ערוגות פורחות בגינת משפחת קופל בכברי' },
@@ -50,10 +51,16 @@
     var strip = $('#heroStrip');
     if (!strip) return;
 
+    var prerendered = strip.querySelectorAll('.hero__cell').length;
+
     // The strip is rendered twice so the -50% keyframe loops seamlessly.
     var frag = document.createDocumentFragment();
     for (var lap = 0; lap < 2; lap++) {
       HERO_SLIDES.forEach(function (s, i) {
+        // The first cells are server-rendered in index.html (tools/sync_markup.py)
+        // so the browser discovers the LCP image without waiting for this script.
+        if (lap === 0 && i < prerendered) return;
+
         var cell = document.createElement('div');
         cell.className = 'hero__cell';
 
@@ -61,17 +68,21 @@
         var img = document.createElement('img');
         img.src = imgSrc(s.img);
         img.srcset = imgSrcset(s.img);
-        img.sizes = '(max-width: 700px) 60vw, 30vw';
+        // Must match the <link rel=preload imagesizes> in <head> (sync_markup.py).
+        // Cell width is min(30vw, 360px), see .hero__cell.
+        img.sizes = HERO_SIZES;
         img.width = d.w;
         img.height = d.h;
         img.alt = lap === 0 ? s.alt : '';
         img.decoding = 'async';
 
-        // Any cell that can be on screen at load is an LCP candidate — the
-        // strip is ~30vw per cell, so on a wide viewport that is the first
-        // four. Lazy-loading those cost ~3.5s of LCP in testing.
+        // Cells that can be on screen at load (the strip is ~30vw per cell, so
+        // the first four) must not be lazy: lazy-loading them cost ~3.5s of
+        // LCP in testing. Only the preloaded LCP cell gets fetchpriority=high;
+        // the rest of the lap (offscreen) is lazy.
         if (lap === 0 && i < 4) {
-          img.fetchPriority = i === 0 ? 'high' : 'auto';
+          img.loading = 'eager';
+          img.fetchPriority = s.lcp ? 'high' : 'auto';
         } else if (lap === 0) {
           img.loading = 'lazy';
         }
@@ -80,7 +91,10 @@
         // the marquee moves via transform — so lazy images in the duplicate
         // lap would never load and the strip would run empty. These URLs are
         // identical to lap 0, so the browser dedupes them: no extra bytes.
-        if (lap === 1) img.setAttribute('aria-hidden', 'true');
+        if (lap === 1) {
+          img.setAttribute('aria-hidden', 'true');
+          img.fetchPriority = 'low';
+        }
 
         cell.appendChild(img);
         frag.appendChild(cell);
