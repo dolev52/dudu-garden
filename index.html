@@ -10,7 +10,6 @@
   <meta name="description"
     content="תכנון והקמת גינות בר קיימא בגליל המערבי. מעל 20 שנה של תכנון מדויק, בחירת צמחייה מותאמת ואסתטיקה שפוגשת טבע — מהנייר ועד לגינה החיה.">
 
-  <!-- TODO(deploy): replace with the real domain before going live -->
   <link rel="canonical" href="https://www.dddb.co.il/">
 
   <meta property="og:type" content="website">
@@ -20,9 +19,17 @@
   <meta property="og:description"
     content="תכנון והקמת גינות בר קיימא בצפון הארץ. מעל 20 שנה של תכנון מדויק — מהנייר ועד לגינה החיה.">
   <meta property="og:url" content="https://www.dddb.co.il/">
-  <meta property="og:image" content="https://www.dddb.co.il/assets/img/colour-mass-bed-1600.webp">
+  <meta property="og:image" content="https://www.dddb.co.il/assets/img/og-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="גינה בתכנון דודו דוד דהאן — ערוגות פורחות בשתילת מסות לצד רחבת אבן">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="דודו דוד דהאן — תכנון והקמת גינות בר-קיימא">
+  <meta name="twitter:description"
+    content="תכנון והקמת גינות בר קיימא בצפון הארץ. מעל 20 שנה של תכנון מדויק — מהנייר ועד לגינה החיה.">
+  <meta name="twitter:image" content="https://www.dddb.co.il/assets/img/og-1200x630.jpg">
+  <meta name="twitter:image:alt" content="גינה בתכנון דודו דוד דהאן — ערוגות פורחות בשתילת מסות לצד רחבת אבן">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -30,7 +37,8 @@
   <!-- Critical Hebrew subsets only; the Latin faces load on demand via unicode-range -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/open-sans-400-hebrew.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/open-sans-700-hebrew.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/hero-1-640.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/open-sans-800-hebrew.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero-2-320.webp" imagesrcset="assets/img/hero-2-320.webp 320w, assets/img/hero-2-480.webp 480w, assets/img/hero-2-640.webp 640w" imagesizes="(min-width: 1200px) 360px, 30vw" fetchpriority="high">
 
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -42,7 +50,7 @@
   <!-- ══════════════ NAV ══════════════ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="brand" href="#hero" aria-label="דודו דוד דהאן, תכנון גינות — לראש העמוד">
+      <a class="brand" href="#hero">
         <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="23" fill="#2f3a2c" />
           <path d="M24 37V20" stroke="#cdd4b1" stroke-width="2.2" stroke-linecap="round" />
@@ -78,7 +86,7 @@
 
     <!-- ══════════════ HERO ══════════════ -->
     <section class="hero" id="hero" aria-labelledby="heroTitle">
-      <div class="hero__strip" id="heroStrip" aria-hidden="true"></div>
+      <div class="hero__strip" id="heroStrip" aria-hidden="true"><div class="hero__cell"><img src="assets/img/hero-1-320.webp" srcset="assets/img/hero-1-320.webp 320w, assets/img/hero-1-480.webp 480w, assets/img/hero-1-640.webp 640w, assets/img/hero-1-1000.webp 1000w" sizes="(min-width: 1200px) 360px, 30vw" width="320" height="427" alt="סטרליציה צהובה פורחת לצד שביל אבן ומדשאה בגינה פרטית" decoding="async" loading="eager"></div><div class="hero__cell"><img src="assets/img/hero-2-320.webp" srcset="assets/img/hero-2-320.webp 320w, assets/img/hero-2-480.webp 480w, assets/img/hero-2-640.webp 640w" sizes="(min-width: 1200px) 360px, 30vw" width="320" height="427" alt="רחבת אבן טבעית עם מישקי דשא וערוגות פורחות" decoding="async" loading="eager" fetchpriority="high"></div><div class="hero__cell"><img src="assets/img/hero-3-320.webp" srcset="assets/img/hero-3-320.webp 320w, assets/img/hero-3-480.webp 480w, assets/img/hero-3-640.webp 640w, assets/img/hero-3-1000.webp 1000w" sizes="(min-width: 1200px) 360px, 30vw" width="320" height="427" alt="ערוגת ורדים ופרחי גובה לאורך שביל אבן טבעית" decoding="async" loading="eager"></div><div class="hero__cell"><img src="assets/img/hero-4-320.webp" srcset="assets/img/hero-4-320.webp 320w, assets/img/hero-4-480.webp 480w, assets/img/hero-4-640.webp 640w, assets/img/hero-4-1000.webp 1000w" sizes="(min-width: 1200px) 360px, 30vw" width="320" height="427" alt="מדשאה ירוקה עם גבול צמחייה כסופה ושביל אבן משתלב" decoding="async" loading="eager"></div></div>
       <div class="hero__scrim"></div>
 
       <div class="hero__content">
@@ -127,7 +135,7 @@
             <span class="eyebrow">הסיפור מאחורי המזמרה</span>
             <h2 id="aboutTitle">אהבה לטבע שהופכת לאדמה חיה</h2>
             <p>
-              נעים להכיר, אני <strong>דוד דהאן</strong> — דודו. כבר <strong>מעל 20 שנה</strong>
+              נעים להכיר, אני <strong>דודו דוד דהאן</strong>. כבר <strong>מעל 20 שנה</strong>
               אני מתכנן ומקים גינות בצפון הארץ. הכל התחיל מאהבה וחיבור עמוק לטבע,
               ומהסיפוק שביצירה: לקחת רעיון על נייר וללוות אותו עד שהוא הופך לגינה שנושמת.
             </p>
@@ -152,8 +160,8 @@
 
           <div class="about__visual reveal">
             <div class="about__frame">
-              <img src="assets/img/about-portrait.JPG"
-                srcset="assets/img/about-portrait.JPG 700w, assets/img/about-portrait.JPG 1100w"
+              <img src="assets/img/about-portrait-700.webp"
+                srcset="assets/img/about-portrait-700.webp 700w, assets/img/about-portrait-1100.webp 1100w"
                 sizes="(max-width: 860px) 90vw, 40vw" width="700" height="875" loading="lazy" decoding="async"
                 alt="גינה בתכנון דודו דוד דהאן — סטרליציה פורחת לצד שביל אבן טבעית ומדשאה">
             </div>
@@ -855,7 +863,7 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <div>
-        <b>דוד דודו דהאן · תכנון גינות</b>
+        <b>דודו דוד דהאן · תכנון גינות</b>
         <span>יוזמות ירוקות · הגליל המערבי · להכניס את הטבע הביתה</span>
       </div>
       <nav class="footer__links" aria-label="ניווט תחתון">
@@ -904,7 +912,7 @@
     </figure>
   </div>
 
-  <script>window.__IMG = {"hero-1": [["hero-1-640.webp", 640, 853], ["hero-1-1000.webp", 1000, 1333]], "hero-2": [["hero-2-640.webp", 640, 854]], "hero-3": [["hero-3-640.webp", 640, 853], ["hero-3-1000.webp", 1000, 1333]], "hero-4": [["hero-4-640.webp", 640, 853], ["hero-4-1000.webp", 1000, 1333]], "hero-5": [["hero-5-640.webp", 640, 853], ["hero-5-1000.webp", 1000, 1333]], "hero-6": [["hero-6-640.webp", 640, 853], ["hero-6-1000.webp", 1000, 1333]], "ba-curved-path-before": [["ba-curved-path-before-900.webp", 900, 675]], "ba-curved-path-after": [["ba-curved-path-after-900.webp", 900, 675]], "ba-stone-steps-before": [["ba-stone-steps-before-900.webp", 900, 675]], "ba-stone-steps-after": [["ba-stone-steps-after-900.webp", 900, 675]], "ba-side-strip-before": [["ba-side-strip-before-900.webp", 900, 675], ["ba-side-strip-before-1500.webp", 1500, 1125]], "ba-side-strip-after": [["ba-side-strip-after-900.webp", 900, 675], ["ba-side-strip-after-1500.webp", 1500, 1125]], "ba-deck-bed-before": [["ba-deck-bed-before-900.webp", 900, 675], ["ba-deck-bed-before-1500.webp", 1500, 1125]], "ba-deck-bed-after": [["ba-deck-bed-after-900.webp", 900, 675], ["ba-deck-bed-after-1500.webp", 1500, 1125]]};</script>
+  <script>window.__IMG={"hero-1":[["hero-1-320.webp",320,427],["hero-1-480.webp",480,640],["hero-1-640.webp",640,853],["hero-1-1000.webp",1000,1333]],"hero-2":[["hero-2-320.webp",320,427],["hero-2-480.webp",480,640],["hero-2-640.webp",640,854]],"hero-3":[["hero-3-320.webp",320,427],["hero-3-480.webp",480,640],["hero-3-640.webp",640,853],["hero-3-1000.webp",1000,1333]],"hero-4":[["hero-4-320.webp",320,427],["hero-4-480.webp",480,640],["hero-4-640.webp",640,853],["hero-4-1000.webp",1000,1333]],"hero-5":[["hero-5-320.webp",320,427],["hero-5-480.webp",480,640],["hero-5-640.webp",640,853],["hero-5-1000.webp",1000,1333]],"hero-6":[["hero-6-320.webp",320,427],["hero-6-480.webp",480,640],["hero-6-640.webp",640,853],["hero-6-1000.webp",1000,1333]],"ba-curved-path-before":[["ba-curved-path-before-900.webp",900,675]],"ba-curved-path-after":[["ba-curved-path-after-900.webp",900,675]],"ba-stone-steps-before":[["ba-stone-steps-before-900.webp",900,675]],"ba-stone-steps-after":[["ba-stone-steps-after-900.webp",900,675]],"ba-side-strip-before":[["ba-side-strip-before-900.webp",900,675],["ba-side-strip-before-1500.webp",1500,1125]],"ba-side-strip-after":[["ba-side-strip-after-900.webp",900,675],["ba-side-strip-after-1500.webp",1500,1125]],"ba-deck-bed-before":[["ba-deck-bed-before-900.webp",900,675],["ba-deck-bed-before-1500.webp",1500,1125]],"ba-deck-bed-after":[["ba-deck-bed-after-900.webp",900,675],["ba-deck-bed-after-1500.webp",1500,1125]]};</script>
   <script src="assets/js/app.js" defer></script>
 
   <!-- ══════════════ STRUCTURED DATA ══════════════ -->
@@ -915,7 +923,7 @@
     {
       "@type": "HomeAndConstructionBusiness",
       "@id": "https://www.dddb.co.il/#business",
-      "name": "דוד דודו דהאן · יוזמות ירוקות",
+      "name": "דודו דוד דהאן · יוזמות ירוקות",
       "alternateName": "יוזמות ירוקות",
       "description": "תכנון והקמת גינות בר קיימא בגליל המערבי. מעל 20 שנה של תכנון מדויק, בחירת צמחייה מותאמת ואסתטיקה שפוגשת טבע.",
       "url": "https://www.dddb.co.il/",
@@ -941,7 +949,7 @@
         { "@type": "AdministrativeArea", "name": "מצפה הילה" },
         { "@type": "AdministrativeArea", "name": "יסוד המעלה" }
       ],
-      "founder": { "@type": "Person", "name": "דוד דודו דהאן", "jobTitle": "הנדסאי תכנון ועיצוב נוף" },
+      "founder": { "@type": "Person", "name": "דודו דוד דהאן", "jobTitle": "הנדסאי תכנון ועיצוב נוף" },
       "knowsLanguage": ["he", "en"],
       "slogan": "להכניס את הטבע הביתה",
       "hasOfferCatalog": {
@@ -995,7 +1003,7 @@
       "@type": "WebSite",
       "@id": "https://www.dddb.co.il/#website",
       "url": "https://www.dddb.co.il/",
-      "name": "דוד דהן · תכנון גינות",
+      "name": "דודו דוד דהאן · תכנון גינות",
       "inLanguage": "he-IL",
       "publisher": { "@id": "https://www.dddb.co.il/#business" }
     },
