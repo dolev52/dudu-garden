@@ -67,7 +67,11 @@
         <a href="#before-after">לפני ואחרי</a>
         <a href="#plans">מסלולים</a>
         <a href="#contact">צור קשר</a>
-        <a class="nav__cta" href="tel:+972523373497"><bdi>052-337-3497</bdi></a>
+        <div class="nav__actions">
+          <a class="social" href="https://www.facebook.com/profile.php?id=100063997064403" target="_blank" rel="noopener noreferrer" aria-label="פייסבוק (נפתח בלשונית חדשה)" data-social="facebook" data-loc="nav"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z"/></svg></a>
+          <a class="social" href="https://www.instagram.com/dudu_david_dahan73/" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם (נפתח בלשונית חדשה)" data-social="instagram" data-loc="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+          <a class="nav__cta" href="tel:+972523373497"><bdi>052-337-3497</bdi></a>
+        </div>
       </nav>
 
       <button class="nav__toggle" id="navToggle" aria-label="פתיחת תפריט" aria-expanded="false"
@@ -338,14 +342,14 @@
 
         <div class="gallery__grid" id="galleryGrid">
           <!-- Generated from assets/img/manifest.json — see gen_gallery.py.
-           Tiles are static markup so photos and captions stay crawlable. -->
+           Tiles are static markup so photos and their alt text stay crawlable. -->
           <button class="tile is-tall" type="button" data-cat="gardens planting"
             data-full="assets/img/strelitzia-flagstone-1600.webp" data-caption="סטרליציה ושביל אבן — גינה פרטית">
             <img src="assets/img/strelitzia-flagstone-600.webp"
               srcset="assets/img/strelitzia-flagstone-600.webp 600w, assets/img/strelitzia-flagstone-1000.webp 1000w, assets/img/strelitzia-flagstone-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
-              decoding="async" alt="סטרליציה צהובה פורחת לצד שביל אבן טבעית ומדשאה בגינה פרטית">
-            <span class="tile__cap"><small>גינה פרטית</small>סטרליציה ושביל אבן</span>
+              decoding="async" alt="סטרליציה ושביל אבן — סטרליציה צהובה פורחת לצד שביל אבן טבעית ומדשאה בגינה פרטית">
+
           </button>
 
           <!--
@@ -354,8 +358,8 @@
             <img src="assets/img/koppel-path-flowers-600.webp"
               srcset="assets/img/koppel-path-flowers-600.webp 600w, assets/img/koppel-path-flowers-1000.webp 1000w, assets/img/koppel-path-flowers-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
-              decoding="async" alt="שביל אבן עם ערוגות פורחות משני צדדיו בגינת משפחת קופל בכברי">
-            <span class="tile__cap"><small>גינת קופל · כברי</small>שביל וגבול פורח</span>
+              decoding="async" alt="שביל וגבול פורח — שביל אבן עם ערוגות פורחות משני צדדיו בגינת משפחת קופל בכברי">
+
           </button>
         -->
 
@@ -364,8 +368,8 @@
             <img src="assets/img/roses-sand-circle-600.webp"
               srcset="assets/img/roses-sand-circle-600.webp 600w, assets/img/roses-sand-circle-1000.webp 1000w, assets/img/roses-sand-circle-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
-              decoding="async" alt="ערוגת ורדים אדומים ומרבדי צמחי כיסוי סביב רחבת חול מעוגלת">
-            <span class="tile__cap"><small>פריחה וצמחייה</small>פרחים עונתיים</span>
+              decoding="async" alt="פרחים עונתיים — ערוגת ורדים אדומים ומרבדי צמחי כיסוי סביב רחבת חול מעוגלת">
+
           </button>
 
           <!--
@@ -374,8 +378,8 @@
             <img src="assets/img/yellow-strelitzia-600.webp"
               srcset="assets/img/yellow-strelitzia-600.webp 600w, assets/img/yellow-strelitzia-1000.webp 1000w, assets/img/yellow-strelitzia-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
-              decoding="async" alt="סטרליציה בעלת עלווה צהובה בולטת לצד שביל הכניסה לבית">
-            <span class="tile__cap"><small>גינה פרטית</small>סטרליציה בכניסה</span>
+              decoding="async" alt="סטרליציה בכניסה — סטרליציה בעלת עלווה צהובה בולטת לצד שביל הכניסה לבית">
+
           </button>
         -->
 
@@ -385,7 +389,7 @@
               srcset="assets/img/paver-path-border-600.webp 600w, assets/img/paver-path-border-1000.webp 1000w, assets/img/paver-path-border-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
               decoding="async" alt="שביל מרצפות אפורות עם ערוגת צמחייה מלווה לאורכו">
-            <span class="tile__cap"><small>שבילים ואבן</small>שביל מרצפות</span>
+
           </button>
 
           <button class="tile" type="button" data-cat="gardens planting" data-full="assets/img/rose-path-1600.webp"
@@ -393,8 +397,8 @@
             <img src="assets/img/rose-path-600.webp"
               srcset="assets/img/rose-path-600.webp 600w, assets/img/rose-path-1000.webp 1000w, assets/img/rose-path-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
-              decoding="async" alt="שביל גינה עובר בין ערוגות ורדים אדומים פורחים וצמחייה בוגרת">
-            <span class="tile__cap"><small>פריחה וצמחייה</small>שביל הוורדים</span>
+              decoding="async" alt="שביל הוורדים — שביל גינה עובר בין ערוגות ורדים אדומים פורחים וצמחייה בוגרת">
+
           </button>
 
           <button class="tile is-tall" type="button" data-cat="planting"
@@ -402,8 +406,8 @@
             <img src="assets/img/roses-bougainvillea-600.webp"
               srcset="assets/img/roses-bougainvillea-600.webp 600w, assets/img/roses-bougainvillea-1000.webp 1000w, assets/img/roses-bougainvillea-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
-              decoding="async" alt="ורדים אדומים ובוגנוויליה פורחת לצד צמחי כיסוי כסופים">
-            <span class="tile__cap"><small>פריחה וצמחייה</small>ורדים ובוגנוויליה</span>
+              decoding="async" alt="ורדים ובוגנוויליה — ורדים אדומים ובוגנוויליה פורחת לצד צמחי כיסוי כסופים">
+
           </button>
 
           <!--
@@ -412,8 +416,8 @@
             <img src="assets/img/strelitzia-stone-path-600.webp"
               srcset="assets/img/strelitzia-stone-path-600.webp 600w, assets/img/strelitzia-stone-path-1000.webp 1000w, assets/img/strelitzia-stone-path-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
-              decoding="async" alt="מדרכי אבן גדולים בין ערוגות שתולות לצד סטרליציה בעלת עלווה בהירה">
-            <span class="tile__cap"><small>שבילים ואבן</small>מדרך אבן וסטרליציה</span>
+              decoding="async" alt="מדרך אבן וסטרליציה — מדרכי אבן גדולים בין ערוגות שתולות לצד סטרליציה בעלת עלווה בהירה">
+
           </button>
         -->
 
@@ -422,8 +426,8 @@
             <img src="assets/img/wall-flower-border-600.webp"
               srcset="assets/img/wall-flower-border-600.webp 600w, assets/img/wall-flower-border-1000.webp 1000w, assets/img/wall-flower-border-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
-              decoding="async" alt="ערוגה פורחת בגוונים אדומים וירוקים לאורך קיר הבית הלבן">
-            <span class="tile__cap"><small>פריחה וצמחייה</small>גבול פורח לאורך הקיר</span>
+              decoding="async" alt="גבול פורח לאורך הקיר — ערוגה פורחת בגוונים אדומים וירוקים לאורך קיר הבית הלבן">
+
           </button>
 
           <!--
@@ -432,8 +436,8 @@
             <img src="assets/img/side-path-roses-600.webp"
               srcset="assets/img/side-path-roses-600.webp 600w, assets/img/side-path-roses-1000.webp 1000w, assets/img/side-path-roses-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
-              decoding="async" alt="שביל מרצפות צר לאורך צד הבית עם ערוגת ורדים פורחת">
-            <span class="tile__cap"><small>שבילים ואבן</small>שביל צד וורדים</span>
+              decoding="async" alt="שביל צד וורדים — שביל מרצפות צר לאורך צד הבית עם ערוגת ורדים פורחת">
+
           </button>
         -->
 
@@ -442,8 +446,8 @@
             <img src="assets/img/purple-border-600.webp"
               srcset="assets/img/purple-border-600.webp 600w, assets/img/purple-border-1000.webp 1000w, assets/img/purple-border-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
-              decoding="async" alt="ערוגה פורחת בגוונים סגולים וורודים לאורך שביל הגינה">
-            <span class="tile__cap"><small>פריחה וצמחייה</small>גבול פורח סגול</span>
+              decoding="async" alt="גבול פורח סגול — ערוגה פורחת בגוונים סגולים וורודים לאורך שביל הגינה">
+
           </button>
 
           <!--
@@ -452,8 +456,8 @@
             <img src="assets/img/flagstone-grass-joint-600.webp"
               srcset="assets/img/flagstone-grass-joint-600.webp 600w, assets/img/flagstone-grass-joint-1000.webp 1000w, assets/img/flagstone-grass-joint-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
-              decoding="async" alt="פרט קרוב של לוחות אבן טבעית עם מישקי דשא ירוקים ביניהם">
-            <span class="tile__cap"><small>שבילים ואבן</small>פרט מישקי דשא</span>
+              decoding="async" alt="פרט מישקי דשא — פרט קרוב של לוחות אבן טבעית עם מישקי דשא ירוקים ביניהם">
+
           </button>
 
           <button class="tile" type="button" data-cat="planting gardens"
@@ -461,8 +465,8 @@
             <img src="assets/img/colour-mass-bed-600.webp"
               srcset="assets/img/colour-mass-bed-600.webp 600w, assets/img/colour-mass-bed-1000.webp 1000w, assets/img/colour-mass-bed-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
-              decoding="async" alt="ערוגה עשירה בפריחה כתומה וסגולה בשתילת מסות לצד רחבת אבן">
-            <span class="tile__cap"><small>פריחה וצמחייה</small>שתילה במסות</span>
+              decoding="async" alt="שתילה במסות — ערוגה עשירה בפריחה כתומה וסגולה בשתילת מסות לצד רחבת אבן">
+
           </button>
          
           <button class="tile is-tall" type="button" data-cat="planting gardens"
@@ -470,8 +474,8 @@
             <img src="assets/img/colour-bed-wide-600.webp"
               srcset="assets/img/colour-bed-wide-600.webp 600w, assets/img/colour-bed-wide-1000.webp 1000w, assets/img/colour-bed-wide-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
-              decoding="async" alt="מבט רחב על ערוגות פורחות בגוונים חמים לצד רחבת אבן טבעית">
-            <span class="tile__cap"><small>גינה פרטית</small>ערוגות הצבע</span>
+              decoding="async" alt="ערוגות הצבע — מבט רחב על ערוגות פורחות בגוונים חמים לצד רחבת אבן טבעית">
+
           </button>
         -->
 
@@ -481,7 +485,7 @@
               srcset="assets/img/patio-border-600.webp 600w, assets/img/patio-border-1000.webp 1000w, assets/img/patio-border-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="338" loading="lazy"
               decoding="async" alt="רחבת ישיבה מאבן טבעית מוקפת בגבול צמחייה פורחת">
-            <span class="tile__cap"><small>גינה פרטית</small>רחבת ישיבה</span>
+
           </button>
 
           <button class="tile is-tall" type="button" data-cat="planting"
@@ -490,7 +494,7 @@
               srcset="assets/img/nasturtium-daisies-600.webp 600w, assets/img/nasturtium-daisies-1000.webp 1000w, assets/img/nasturtium-daisies-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="1067" loading="lazy"
               decoding="async" alt="מרבד פורח של כובע הנזיר כתום וחרציות לבנות בפריחת אביב">
-            <span class="tile__cap"><small>פריחה וצמחייה</small>פריחת אביב</span>
+
           </button>
 
           <button class="tile" type="button" data-cat="terrace" data-full="assets/img/geranium-planter-1600.webp"
@@ -498,8 +502,8 @@
             <img src="assets/img/geranium-planter-600.webp"
               srcset="assets/img/geranium-planter-600.webp 600w, assets/img/geranium-planter-1000.webp 1000w, assets/img/geranium-planter-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
-              decoding="async" alt="אדנית בטון עם גרניום ורוד פורח בשפע על רצפת דק עץ">
-            <span class="tile__cap"><small>מרפסות וגגות</small>אדנית גרניום</span>
+              decoding="async" alt="אדנית גרניום — אדנית בטון עם גרניום ורוד פורח בשפע על רצפת דק עץ">
+
           </button>
 
           <button class="tile" type="button" data-cat="terrace" data-full="assets/img/cascade-planters-1600.webp"
@@ -507,8 +511,8 @@
             <img src="assets/img/cascade-planters-600.webp"
               srcset="assets/img/cascade-planters-600.webp 600w, assets/img/cascade-planters-1000.webp 1000w, assets/img/cascade-planters-1600.webp 1600w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="450" loading="lazy"
-              decoding="async" alt="שורת אדניות בטון עם צמחייה כסופה נופלת על מרפסת דק">
-            <span class="tile__cap"><small>מרפסות וגגות</small>צמחייה נופלת</span>
+              decoding="async" alt="צמחייה נופלת — שורת אדניות בטון עם צמחייה כסופה נופלת על מרפסת דק">
+
           </button>
 
           <!--
@@ -517,8 +521,8 @@
             <img src="assets/img/amaryllis-planter-600.webp"
               srcset="assets/img/amaryllis-planter-600.webp 600w, assets/img/amaryllis-planter-1000.webp 1000w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
-              decoding="async" alt="פרח אמריליס אדום גדול פורח באדנית בטון על מרפסת">
-            <span class="tile__cap"><small>מרפסות וגגות</small>אמריליס במרפסת</span>
+              decoding="async" alt="אמריליס במרפסת — פרח אמריליס אדום גדול פורח באדנית בטון על מרפסת">
+
           </button>
         -->
 
@@ -527,8 +531,8 @@
             <img src="assets/img/deck-planter-grass-600.webp"
               srcset="assets/img/deck-planter-grass-600.webp 600w, assets/img/deck-planter-grass-1000.webp 1000w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
-              decoding="async" alt="אדנית בטון מוארכת עם צמחייה ירוקה על מרפסת דק עץ מתחת לעץ בוגר">
-            <span class="tile__cap"><small>מרפסות וגגות</small>אדנית על הדק</span>
+              decoding="async" alt="אדנית על הדק — אדנית בטון מוארכת עם צמחייה ירוקה על מרפסת דק עץ מתחת לעץ בוגר">
+
           </button>
           <!--
           
@@ -537,8 +541,8 @@
             <img src="assets/img/givati-bamboo-fence-600.webp"
               srcset="assets/img/givati-bamboo-fence-600.webp 600w, assets/img/givati-bamboo-fence-1000.webp 1000w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
-              decoding="async" alt="ערוגה צפופה בצמחייה ירוקה ואדומה לאורך גדר במבוק בגינת משפחת גבעתי">
-            <span class="tile__cap"><small>גינת גבעתי · מנות</small>ערוגה לאורך הגדר</span>
+              decoding="async" alt="ערוגה לאורך הגדר — ערוגה צפופה בצמחייה ירוקה ואדומה לאורך גדר במבוק בגינת משפחת גבעתי">
+
           </button>
 
           <button class="tile is-tall" type="button" data-cat="gardens planting"
@@ -546,8 +550,8 @@
             <img src="assets/img/givati-hill-view-600.webp"
               srcset="assets/img/givati-hill-view-600.webp 600w, assets/img/givati-hill-view-1000.webp 1000w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
-              decoding="async" alt="ערוגת צמחייה חסכונית במים על מדרון עם נוף פתוח לגבעות הגליל">
-            <span class="tile__cap"><small>גינת גבעתי · מנות</small>נוף וצמחייה חסכונית</span>
+              decoding="async" alt="נוף וצמחייה חסכונית — ערוגת צמחייה חסכונית במים על מדרון עם נוף פתוח לגבעות הגליל">
+
           </button>
 
           <button class="tile is-tall" type="button" data-cat="gardens"
@@ -556,7 +560,7 @@
               srcset="assets/img/koppel-dusk-beds-600.webp 600w, assets/img/koppel-dusk-beds-1000.webp 1000w"
               sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 22vw" width="600" height="800" loading="lazy"
               decoding="async" alt="עץ צעיר וערוגות שתולות בשעת בין הערביים בגינת משפחת קופל">
-            <span class="tile__cap"><small>גינת קופל · כברי</small>בין הערביים</span>
+
           </button>
         -->
         </div>
@@ -793,6 +797,23 @@
                 <span>ראשון–חמישי · בתיאום מראש</span>
               </div>
             </div>
+
+            <div class="info">
+              <div class="ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="9" cy="8" r="3.2" />
+                  <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke-linecap="round" />
+                  <path d="M17 5.5v5M14.5 8h5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <b>עקבו אחרינו</b>
+                <div class="chips">
+                  <a class="chip" href="https://www.facebook.com/profile.php?id=100063997064403" target="_blank" rel="noopener noreferrer" data-social="facebook" data-loc="contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z"/></svg><span>פייסבוק</span><span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a>
+                  <a class="chip" href="https://www.instagram.com/dudu_david_dahan73/" target="_blank" rel="noopener noreferrer" data-social="instagram" data-loc="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg><span>אינסטגרם</span><span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a>
+                </div>
+              </div>
+            </div>
           </div>
 
           <form class="form reveal" id="contactForm" novalidate>
@@ -876,6 +897,10 @@
         <a href="privacy.html">מדיניות פרטיות</a>
         <button class="linklike" type="button" data-consent-open>הגדרות עוגיות</button>
       </nav>
+      <div class="social-row">
+        <a class="social" href="https://www.facebook.com/profile.php?id=100063997064403" target="_blank" rel="noopener noreferrer" aria-label="פייסבוק (נפתח בלשונית חדשה)" data-social="facebook" data-loc="footer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z"/></svg></a>
+        <a class="social" href="https://www.instagram.com/dudu_david_dahan73/" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם (נפתח בלשונית חדשה)" data-social="instagram" data-loc="footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+      </div>
       <p>© <span id="year">2026</span> · כל הזכויות שמורות</p>
     </div>
   </footer>
@@ -921,7 +946,7 @@
     <figure>
       <!-- no src= until opened: an empty src resolves to the page URL and refetches it -->
       <img class="lightbox__img" id="lbImg" alt="">
-      <figcaption class="lightbox__cap" id="lbCap"></figcaption>
+      <figcaption class="visually-hidden" id="lbCap"></figcaption>
     </figure>
   </div>
 
@@ -967,6 +992,10 @@
       "founder": { "@type": "Person", "name": "דודו דוד דהאן", "jobTitle": "הנדסאי תכנון ועיצוב נוף" },
       "knowsLanguage": ["he", "en"],
       "slogan": "להכניס את הטבע הביתה",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=100063997064403",
+        "https://www.instagram.com/dudu_david_dahan73/"
+      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "מסלולי עבודה",

@@ -320,8 +320,8 @@
           '</button>' +
         '</div>' +
         '<div class="ba__caption">' +
-          '<h3>' + item.title + '</h3>' +
-          '<p>' + item.project + ' — ' + item.note + '</p>' +
+          '<h3 class="visually-hidden">' + item.title + '</h3>' +
+          '<p class="visually-hidden">' + item.project + ' — ' + item.note + '</p>' +
           (idx === 0
             ? '<span class="ba__hint">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
@@ -861,6 +861,11 @@
       var href = a.getAttribute('href') || '';
       if (/^tel:/i.test(href)) track('click_phone');
       else if (/^https?:\/\/wa\.me\//i.test(href)) track('click_whatsapp');
+      else if (a.hasAttribute('data-social')) {
+        var net = a.getAttribute('data-social') === 'instagram' ? 'instagram' : 'facebook';
+        var loc = a.getAttribute('data-loc');
+        track('click_social', { network: net, location: (loc === 'nav' || loc === 'contact' || loc === 'footer') ? loc : 'footer' });
+      }
     });
 
     // Contact form: the form code dispatches this after validation succeeds.
