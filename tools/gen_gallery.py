@@ -7,8 +7,6 @@ man = json.load(io.open(ROOT + '/assets/img/manifest.json', encoding='utf-8'))
 
 # slug, categories, eyebrow, caption, alt
 TILES = [
- ('strelitzia-flagstone', 'gardens planting', 'גינה פרטית', 'סטרליציה ושביל אבן',
-  'סטרליציה צהובה פורחת לצד שביל אבן טבעית ומדשאה בגינה פרטית'),
  ('koppel-path-flowers', 'gardens planting', 'גינת קופל · כברי', 'שביל וגבול פורח',
   'שביל אבן עם ערוגות פורחות משני צדדיו בגינת משפחת קופל בכברי'),
  ('roses-sand-circle', 'planting', 'פריחה וצמחייה', 'פרחים עונתיים',

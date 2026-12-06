@@ -44,11 +44,11 @@ HERO = [
 ]
 
 # ── ABOUT — exclusive ────────────────────────────────────────────────────────
-PORTRAIT = [('about-portrait', f'{DRV}/IMG_9258.JPG')]
+# Explicit crop box (on the EXIF-transposed source) drops the phone shadow at the bottom.
+PORTRAIT = [('about-portrait', f'{DRV}/IMG_9614.JPG', (60, 0, 2964, 3630))]
 
 # ── GALLERY — exclusive; every entry a distinct scene ────────────────────────
 GALLERY = [
-    ('strelitzia-flagstone', f'{DRV}/IMG_9614.JPG'),
     ('roses-sand-circle',    f'{DRV}/IMG_9609.JPG'),
     ('paver-path-border',    f'{DRV}/IMG_9617.JPG'),
     ('rose-path',            f'{DRV}/IMG_9606.JPG'),
@@ -96,9 +96,11 @@ def load(path):
     return ImageOps.exif_transpose(Image.open(path)).convert('RGB')
 
 
-def emit(slug, path, widths, ratio=None):
+def emit(slug, path, widths, ratio=None, box=None):
     im = load(path)
-    if ratio:
+    if box:
+        im = im.crop(box)
+    elif ratio:
         tw, th = ratio
         target = tw / th
         w, h = im.size
@@ -148,8 +150,8 @@ if want('hero'):
     for slug, p in HERO:
         emit(slug, p, [320, 480, 640, 1000], ratio=(3, 4))
 if want('about'):
-    for slug, p in PORTRAIT:
-        emit(slug, p, [700, 1100], ratio=(4, 5))
+    for slug, p, box in PORTRAIT:
+        emit(slug, p, [700, 1100], box=box)
 if want('gallery'):
     for slug, p in GALLERY:
         emit(slug, p, [600, 1000, 1600])
