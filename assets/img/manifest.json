@@ -164,27 +164,6 @@
    }
   ],
   "ratio": 0.8,
-  "source": "IMG_9258.JPG"
- },
- "strelitzia-flagstone": {
-  "sizes": [
-   {
-    "file": "strelitzia-flagstone-600.webp",
-    "w": 600,
-    "h": 800
-   },
-   {
-    "file": "strelitzia-flagstone-1000.webp",
-    "w": 1000,
-    "h": 1333
-   },
-   {
-    "file": "strelitzia-flagstone-1600.webp",
-    "w": 1600,
-    "h": 2133
-   }
-  ],
-  "ratio": 0.75,
   "source": "IMG_9614.JPG"
  },
  "roses-sand-circle": {

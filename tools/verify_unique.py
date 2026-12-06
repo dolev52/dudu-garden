@@ -19,7 +19,7 @@ exec(compile(src.split('os.makedirs')[0], 'build_images', 'exec'), ns)
 
 slots = []
 for slug, p in ns['HERO']:     slots.append(('hero', slug, p))
-for slug, p in ns['PORTRAIT']: slots.append(('about', slug, p))
+for slug, p, *_ in ns['PORTRAIT']: slots.append(('about', slug, p))
 for slug, p in ns['GALLERY']:  slots.append(('gallery', slug, p))
 for slug, b, a in ns['PAIRS']:
     slots.append(('before-after', slug + '-before', b))
