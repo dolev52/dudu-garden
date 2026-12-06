@@ -376,6 +376,7 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
 }
 
 @media (max-width: 1080px) {
+  .social::after { inset: -7px; } /* QA-T014: 34px circle + 2*(7-1.5) => >=44px hit area */
   .nav__toggle { display: grid; }
   .nav__links {
     position: fixed;
