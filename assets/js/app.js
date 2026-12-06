@@ -128,6 +128,7 @@
         scrim.classList.toggle('is-open', open);
       }
       document.body.style.overflow = open ? 'hidden' : '';
+      document.documentElement.classList.toggle('nav-open', open); // hides the consent banner (T-015)
       if (open) {
         var first = links.querySelector('a');
         if (first) first.focus();
@@ -854,13 +855,12 @@
       }
     });
 
-    // Lead events: delegated so the floating button and every tel:/wa.me link are covered.
+    // Lead events: delegated so the floating button and every wa.me link (all phone links are WhatsApp since T-015) are covered.
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!a) return;
       var href = a.getAttribute('href') || '';
-      if (/^tel:/i.test(href)) track('click_phone');
-      else if (/^https?:\/\/wa\.me\//i.test(href)) track('click_whatsapp');
+      if (/^https?:\/\/wa\.me\//i.test(href)) track('click_whatsapp');
       else if (a.hasAttribute('data-social')) {
         var net = a.getAttribute('data-social') === 'instagram' ? 'instagram' : 'facebook';
         var loc = a.getAttribute('data-loc');
@@ -969,7 +969,7 @@
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!a) return;
       var href = a.getAttribute('href') || '';
-      if (/^tel:/i.test(href) || /^https?:\/\/wa\.me\//i.test(href)) track('Contact');
+      if (/^https?:\/\/wa\.me\//i.test(href)) track('Contact');
     });
 
     document.addEventListener('dudu-lead', function (e) {
