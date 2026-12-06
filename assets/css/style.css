@@ -311,7 +311,7 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
   font-weight: 700 !important;
   padding: 0.55rem 1.15rem !important;
 }
-.nav__cta:hover { background: #0a524a; }
+.nav__cta:hover, .nav__links a.nav__cta:hover { background: #0a524a; } /* specificity must beat .nav__links a:hover (QA-1) */
 .nav__cta svg { inline-size: 18px; block-size: 18px; flex: none; }
 .nav__cta-msg { display: none; }
 
@@ -1468,4 +1468,10 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
 /* T-015: keep the last footer line clear of the 56px WhatsApp float (20px offset) */
 @media (max-width: 700px) {
   .footer { padding-block-end: calc(2.6rem + 76px); }
+}
+
+/* T-015 QA-fix: at 360 the drawer content box (240px) is narrower than FB + IG + CTA, so the CTA hung 6px past the screen edge. */
+@media (max-width: 400px) {
+  .nav__actions { gap: 0.6rem; }
+  .nav__actions .nav__cta { padding-inline: 0.7rem !important; gap: 0.35rem; }
 }
