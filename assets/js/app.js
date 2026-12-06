@@ -119,6 +119,39 @@
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // mobile drawer
+    // Body-level siblings made inert while the drawer is open. The header
+    // (brand, drawer, toggle) and scrim stay live; the consent banner is
+    // already hidden by .nav-open and the lightbox has its own handling.
+    var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, LINK: 1, TEMPLATE: 1 };
+    var hasInert = 'inert' in HTMLElement.prototype;
+    var inerted = [];
+
+    var setBackgroundInert = function (on) {
+      if (on) {
+        if (inerted.length) return;
+        Array.prototype.forEach.call(document.body.children, function (el) {
+          if (SKIP_TAGS[el.tagName] || el === header || el === scrim ||
+              el.id === 'consent' || el.id === 'lightbox') return;
+          var rec = { el: el, aria: false };
+          if (hasInert) {
+            el.inert = true;
+          } else if (!el.hasAttribute('aria-hidden')) {
+            el.setAttribute('aria-hidden', 'true');
+            rec.aria = true;
+          }
+          inerted.push(rec);
+        });
+      } else {
+        inerted.forEach(function (rec) {
+          if (hasInert) rec.el.inert = false;
+          if (rec.aria) rec.el.removeAttribute('aria-hidden');
+        });
+        inerted = [];
+      }
+    };
+
+    var isOpen = function () { return toggle.getAttribute('aria-expanded') === 'true'; };
+
     var setOpen = function (open) {
       links.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
@@ -129,25 +162,47 @@
       }
       document.body.style.overflow = open ? 'hidden' : '';
       document.documentElement.classList.toggle('nav-open', open); // hides the consent banner (T-015)
+      setBackgroundInert(open);
       if (open) {
         var first = links.querySelector('a');
         if (first) first.focus();
       }
     };
 
-    toggle.addEventListener('click', function () {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-    if (scrim) scrim.addEventListener('click', function () { setOpen(false); });
+    // Close and hand focus back to the toggle (X, Escape, scrim).
+    var closeToToggle = function () {
+      setOpen(false);
+      toggle.focus();
+    };
 
+    toggle.addEventListener('click', function () {
+      if (isOpen()) closeToToggle(); else setOpen(true);
+    });
+    if (scrim) scrim.addEventListener('click', function () {
+      if (isOpen()) closeToToggle();
+    });
+
+    // A link click closes the drawer but must not steal focus from its target.
     links.addEventListener('click', function (e) {
       if (e.target.closest('a')) setOpen(false);
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
+        closeToToggle();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      // Focus cycle while open: every link in the drawer, then the toggle.
+      var stops = $$('a[href]', links).concat([toggle]);
+      var idx = stops.indexOf(document.activeElement);
+      if (e.shiftKey && idx <= 0) {
+        e.preventDefault();
+        stops[stops.length - 1].focus();
+      } else if (!e.shiftKey && (idx === -1 || idx === stops.length - 1)) {
+        e.preventDefault();
+        stops[0].focus();
       }
     });
 
