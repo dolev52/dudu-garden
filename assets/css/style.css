@@ -300,21 +300,6 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
 .nav__links a:hover { background: rgba(205, 212, 177, 0.45); }
 .nav__links a[aria-current="true"] { color: var(--terra); font-weight: 700; }
 
-.nav__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  white-space: nowrap;
-  margin-inline-start: 0.5rem;
-  background: #0e6f64; /* white on #0e6f64 = 6.0:1 */
-  color: var(--ivory) !important;
-  font-weight: 700 !important;
-  padding: 0.55rem 1.15rem !important;
-}
-.nav__cta:hover, .nav__links a.nav__cta:hover { background: #0a524a; } /* specificity must beat .nav__links a:hover (QA-1) */
-.nav__cta svg { inline-size: 18px; block-size: 18px; flex: none; }
-.nav__cta-msg { display: none; }
-
 .nav__toggle {
   display: none;
   position: relative;
@@ -351,9 +336,8 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
 
 /* Social icon links (nav + footer). The ::after widens the hit area to 44px. */
 .nav__actions { display: flex; align-items: center; gap: 0.5rem; margin-inline-start: 0.5rem; }
-.nav__actions .nav__cta { margin-inline-start: 0; }
-.nav__links a.social { padding: 0; }
-.social {
+.nav__links a.social, .nav__links a.nav__cta { padding: 0; }
+.social, .nav__cta {
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -365,25 +349,31 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
   color: var(--forest);
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
-.social::after { content: ""; position: absolute; inset: -5px; }
-.social svg { inline-size: 17px; block-size: 17px; }
+.social::after, .nav__cta::after { content: ""; position: absolute; inset: -5px; }
+.social svg, .nav__cta svg { inline-size: 17px; block-size: 17px; }
 .social:hover, .nav__links a.social:hover { background: var(--forest); color: var(--ivory); }
 .social:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
+/* Icon-only WhatsApp link: same round shape as .social, filled so it stands out. */
+.nav__cta {
+  background: #0e6f64; /* white on #0e6f64 = 6.0:1 */
+  border-color: #0e6f64;
+  color: var(--ivory) !important;
+}
+.nav__cta:hover, .nav__links a.nav__cta:hover { background: #0a524a; border-color: #0a524a; color: var(--ivory); } /* specificity must beat .nav__links a:hover (QA-1) */
+.nav__cta:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
 
 /* Between the desktop bar and the drawer the links tighten up
    so they never crowd the brand or wrap. */
 @media (max-width: 1240px) and (min-width: 1081px) {
   .nav__links a { padding-inline: 0.6rem; font-size: 0.92rem; }
-  .nav__cta { margin-inline-start: 0.35rem; padding: 0.5rem 0.8rem !important; gap: 0.35rem; }
-  .nav__cta svg { inline-size: 16px; block-size: 16px; }
   .nav__actions { gap: 0.4rem; }
-  .nav__actions .social { inline-size: 30px; block-size: 30px; }
-  .nav__actions .social svg { inline-size: 15px; block-size: 15px; }
+  .nav__actions .social, .nav__actions .nav__cta { inline-size: 30px; block-size: 30px; }
+  .nav__actions .social svg, .nav__actions .nav__cta svg { inline-size: 15px; block-size: 15px; }
   .brand__text b { font-size: 1.1rem; }
 }
 
 @media (max-width: 1080px) {
-  .social::after { inset: -7px; } /* QA-T014: 34px circle + 2*(7-1.5) => >=44px hit area */
+  .social::after, .nav__cta::after { inset: -7px; } /* QA-T014: 34px circle + 2*(7-1.5) => >=44px hit area */
   .nav__toggle { display: grid; }
   .nav__links {
     position: fixed;
@@ -408,9 +398,6 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
   .nav__links.is-open { transform: translateX(0); visibility: visible; }
   .nav__links a { font-size: 1.2rem; padding: 0.7rem 1rem; }
   .nav__actions { margin-block-start: 0.75rem; gap: 0.9rem; }
-  .nav__actions .nav__cta { flex: 1; margin-inline-start: 0; justify-content: center; min-block-size: 44px; }
-  .nav__cta-num { display: none; }
-  .nav__cta-msg { display: inline; }
 }
 
 /* =========================================================
@@ -1470,8 +1457,3 @@ section[id] { scroll-margin-block-start: calc(var(--nav-h) + 12px); }
   .footer { padding-block-end: calc(2.6rem + 76px); }
 }
 
-/* T-015 QA-fix: at 360 the drawer content box (240px) is narrower than FB + IG + CTA, so the CTA hung 6px past the screen edge. */
-@media (max-width: 400px) {
-  .nav__actions { gap: 0.6rem; }
-  .nav__actions .nav__cta { padding-inline: 0.7rem !important; gap: 0.35rem; }
-}
