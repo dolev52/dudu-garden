@@ -23,6 +23,7 @@ APR = GIV + '/בגמר השתילות  04-2025'
 MO5 = GIV + '/5 חודשים לאחר שתילה 09-2029'
 DRV = SRC + '/drive-download-20260705T112603Z-3-001'
 KOP = SRC + '/גינת משפחת קופל  ק. כברי/לאחר שתילה'
+NEW = SRC + '/תמונות נוספות'   # second photo batch added 2026-12
 
 
 def W(name):
@@ -76,6 +77,16 @@ GALLERY = [
 
     ('koppel-dusk-beds',     f'{KOP}/IMG_1963.JPEG'),
     ('koppel-path-flowers',  f'{KOP}/IMG_1965.JPEG'),
+
+    # ── second batch (תמונות נוספות) ─────────────────────────────────────────
+    ('seaview-flagstone-lawn', f'{NEW}/IMG_2758.JPEG'),
+    ('border-path-mixed',      f'{NEW}/IMG_1789.JPEG'),
+    ('alocasia-side-garden',   f'{NEW}/IMG_9451.JPEG'),
+    ('deck-dichondra-planters', f'{NEW}/IMG_4833.JPEG'),
+    ('jasmine-door-trellis',   f'{NEW}/IMG_2036.JPEG'),
+    ('petunia-stone-wall',     f'{NEW}/IMG_2147.JPEG'),
+    ('browallia-steps',        f'{NEW}/IMG_1834.JPEG'),
+    ('mandevilla-fence-lawn',  f'{NEW}/IMG_2565.JPEG'),
 ]
 
 # ── BEFORE / AFTER — exclusive; verified same viewpoint ──────────────────────
@@ -86,6 +97,7 @@ PAIRS = [
     ('ba-side-strip',   W('23.43.02'), M('23.52.11 (3)')),
     ('ba-stepping',     f'{DRV}/IMG_9689.JPG', f'{DRV}/IMG_9613.JPG'),
     ('ba-wall-strip',   f'{DRV}/IMG_9661.JPG', f'{DRV}/IMG_9611.JPG'),
+    ('ba-pergola-lawn', f'{NEW}/IMG_4664.JPEG', f'{NEW}/IMG_4703.JPEG'),
 ]
 
 os.makedirs(OUT, exist_ok=True)

@@ -710,5 +710,190 @@
   ],
   "ratio": 1.3333,
   "source": "1e9a9d14.jpg"
+ },
+ "seaview-flagstone-lawn": {
+  "sizes": [
+   {
+    "file": "seaview-flagstone-lawn-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "seaview-flagstone-lawn-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "seaview-flagstone-lawn-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_2758.JPEG"
+ },
+ "border-path-mixed": {
+  "sizes": [
+   {
+    "file": "border-path-mixed-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "border-path-mixed-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_1789.JPEG"
+ },
+ "alocasia-side-garden": {
+  "sizes": [
+   {
+    "file": "alocasia-side-garden-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "alocasia-side-garden-1000.webp",
+    "w": 1000,
+    "h": 1333
+   },
+   {
+    "file": "alocasia-side-garden-1600.webp",
+    "w": 1600,
+    "h": 2133
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_9451.JPEG"
+ },
+ "deck-dichondra-planters": {
+  "sizes": [
+   {
+    "file": "deck-dichondra-planters-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "deck-dichondra-planters-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "deck-dichondra-planters-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_4833.JPEG"
+ },
+ "jasmine-door-trellis": {
+  "sizes": [
+   {
+    "file": "jasmine-door-trellis-600.webp",
+    "w": 600,
+    "h": 448
+   },
+   {
+    "file": "jasmine-door-trellis-1000.webp",
+    "w": 1000,
+    "h": 747
+   },
+   {
+    "file": "jasmine-door-trellis-1600.webp",
+    "w": 1600,
+    "h": 1195
+   }
+  ],
+  "ratio": 1.3388,
+  "source": "IMG_2036.JPEG"
+ },
+ "petunia-stone-wall": {
+  "sizes": [
+   {
+    "file": "petunia-stone-wall-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "petunia-stone-wall-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_2147.JPEG"
+ },
+ "browallia-steps": {
+  "sizes": [
+   {
+    "file": "browallia-steps-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "browallia-steps-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_1834.JPEG"
+ },
+ "mandevilla-fence-lawn": {
+  "sizes": [
+   {
+    "file": "mandevilla-fence-lawn-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "mandevilla-fence-lawn-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "mandevilla-fence-lawn-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_2565.JPEG"
+ },
+ "ba-pergola-lawn-before": {
+  "sizes": [
+   {
+    "file": "ba-pergola-lawn-before-900.webp",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "file": "ba-pergola-lawn-before-1500.webp",
+    "w": 1500,
+    "h": 1125
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_4664.JPEG"
+ },
+ "ba-pergola-lawn-after": {
+  "sizes": [
+   {
+    "file": "ba-pergola-lawn-after-900.webp",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "file": "ba-pergola-lawn-after-1500.webp",
+    "w": 1500,
+    "h": 1125
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_4703.JPEG"
  }
 }
