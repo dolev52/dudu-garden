@@ -854,38 +854,6 @@
   "ratio": 1.3333,
   "source": "IMG_2565.JPEG"
  },
- "ba-pergola-lawn-before": {
-  "sizes": [
-   {
-    "file": "ba-pergola-lawn-before-900.webp",
-    "w": 900,
-    "h": 675
-   },
-   {
-    "file": "ba-pergola-lawn-before-1500.webp",
-    "w": 1500,
-    "h": 1125
-   }
-  ],
-  "ratio": 1.3333,
-  "source": "IMG_4664.JPEG"
- },
- "ba-pergola-lawn-after": {
-  "sizes": [
-   {
-    "file": "ba-pergola-lawn-after-900.webp",
-    "w": 900,
-    "h": 675
-   },
-   {
-    "file": "ba-pergola-lawn-after-1500.webp",
-    "w": 1500,
-    "h": 1125
-   }
-  ],
-  "ratio": 1.3333,
-  "source": "IMG_4703.JPEG"
- },
  "lemon-mixed-border": {
   "sizes": [
    {

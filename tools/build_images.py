@@ -105,7 +105,6 @@ PAIRS = [
     ('ba-side-strip',   f'{NEW}/side-strip-before.jpg', f'{NEW}/side-strip-after.webp'),
     ('ba-stepping',     f'{DRV}/IMG_9689.JPG', f'{DRV}/IMG_9613.JPG'),
     ('ba-wall-strip',   f'{DRV}/IMG_9661.JPG', f'{DRV}/IMG_9611.JPG'),
-    ('ba-pergola-lawn', f'{NEW}/IMG_4664.JPEG', f'{NEW}/IMG_4703.JPEG'),
 ]
 
 # Explicit 4:3 crop of a pair frame, so both frames line up under the slider.
