@@ -102,15 +102,17 @@ PAIRS = [
     ('ba-curved-path',  f'{BEF}/WhatsApp Image 2026-05-19 at 23.39.43.jpeg', M('23.52.11 (5)')),
     ('ba-house-bed',    f'{BEF}/WhatsApp Image 2026-05-19 at 23.39.42.jpeg', M('23.52.11 (1)')),
     ('ba-stone-steps',  W('23.42.53'), M('23.52.11 (4)')),
-    ('ba-side-strip',   W('23.43.02'), M('23.52.11 (3)')),
+    ('ba-side-strip',   f'{NEW}/side-strip-before.jpg', f'{NEW}/side-strip-after.webp'),
     ('ba-stepping',     f'{DRV}/IMG_9689.JPG', f'{DRV}/IMG_9613.JPG'),
     ('ba-wall-strip',   f'{DRV}/IMG_9661.JPG', f'{DRV}/IMG_9611.JPG'),
     ('ba-pergola-lawn', f'{NEW}/IMG_4664.JPEG', f'{NEW}/IMG_4703.JPEG'),
-    ('ba-view-patio',   f'{NEW}/IMG_2263.JPEG', f'{NEW}/IMG_2865.JPEG'),
 ]
 
 # Explicit 4:3 crop of a pair frame, so both frames line up under the slider.
-PAIR_BOX = {'ba-view-patio-before': (553, 72, 2048, 1193)}
+PAIR_BOX = {
+    'ba-side-strip-before': (0, 430, 1239, 1359),
+    'ba-side-strip-after':  (43, 286, 1065, 1052),
+}
 
 os.makedirs(OUT, exist_ok=True)
 manifest = {}
@@ -190,7 +192,8 @@ if want('pairs'):
     for slug, b, a in PAIRS:
         emit(slug + '-before', b, [900, 1500], ratio=(4, 3),
              box=PAIR_BOX.get(slug + '-before'))
-        emit(slug + '-after',  a, [900, 1500], ratio=(4, 3))
+        emit(slug + '-after',  a, [900, 1500], ratio=(4, 3),
+             box=PAIR_BOX.get(slug + '-after'))
 
 # ── OG share image: 1200x630 JPG (WebP is not rendered by some scrapers) ─────
 OG_SOURCE = dict(GALLERY)['colour-mass-bed']

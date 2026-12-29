@@ -653,15 +653,10 @@
     "file": "ba-side-strip-before-900.webp",
     "w": 900,
     "h": 675
-   },
-   {
-    "file": "ba-side-strip-before-1500.webp",
-    "w": 1500,
-    "h": 1125
    }
   ],
-  "ratio": 1.3333,
-  "source": "0f71e9ad.jpg"
+  "ratio": 1.3337,
+  "source": "side-strip-before.jpg"
  },
  "ba-side-strip-after": {
   "sizes": [
@@ -669,15 +664,10 @@
     "file": "ba-side-strip-after-900.webp",
     "w": 900,
     "h": 675
-   },
-   {
-    "file": "ba-side-strip-after-1500.webp",
-    "w": 1500,
-    "h": 1125
    }
   ],
-  "ratio": 1.3333,
-  "source": "5c8acaca.jpg"
+  "ratio": 1.3342,
+  "source": "side-strip-after.webp"
  },
  "ba-deck-bed-before": {
   "sizes": [
@@ -1016,32 +1006,5 @@
   ],
   "ratio": 1.3333,
   "source": "IMG_4826.JPEG"
- },
- "ba-view-patio-before": {
-  "sizes": [
-   {
-    "file": "ba-view-patio-before-900.webp",
-    "w": 900,
-    "h": 675
-   }
-  ],
-  "ratio": 1.3336,
-  "source": "IMG_2263.JPEG"
- },
- "ba-view-patio-after": {
-  "sizes": [
-   {
-    "file": "ba-view-patio-after-900.webp",
-    "w": 900,
-    "h": 675
-   },
-   {
-    "file": "ba-view-patio-after-1500.webp",
-    "w": 1500,
-    "h": 1125
-   }
-  ],
-  "ratio": 1.3333,
-  "source": "IMG_2865.JPEG"
  }
 }
