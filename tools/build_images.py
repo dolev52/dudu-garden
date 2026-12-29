@@ -87,6 +87,14 @@ GALLERY = [
     ('petunia-stone-wall',     f'{NEW}/IMG_2147.JPEG'),
     ('browallia-steps',        f'{NEW}/IMG_1834.JPEG'),
     ('mandevilla-fence-lawn',  f'{NEW}/IMG_2565.JPEG'),
+
+    # ── third batch ──────────────────────────────────────────────────────────
+    ('lemon-mixed-border',      f'{NEW}/IMG_3354.JPEG'),
+    ('crape-myrtle-planter',    f'{NEW}/FA0F5E75-4638-419C-8239-C5AB5A2369F2.JPEG'),
+    ('trailing-geranium-deck',  f'{NEW}/IMG_2148.JPEG'),
+    ('stephanotis-wall',        f'{NEW}/IMG_2144.JPEG'),
+    ('dutch-iris-hedge',        f'{NEW}/IMG_3269.JPEG'),
+    ('dichondra-bidens-planter',f'{NEW}/IMG_4826.JPEG'),
 ]
 
 # ── BEFORE / AFTER — exclusive; verified same viewpoint ──────────────────────
@@ -98,7 +106,11 @@ PAIRS = [
     ('ba-stepping',     f'{DRV}/IMG_9689.JPG', f'{DRV}/IMG_9613.JPG'),
     ('ba-wall-strip',   f'{DRV}/IMG_9661.JPG', f'{DRV}/IMG_9611.JPG'),
     ('ba-pergola-lawn', f'{NEW}/IMG_4664.JPEG', f'{NEW}/IMG_4703.JPEG'),
+    ('ba-view-patio',   f'{NEW}/IMG_2263.JPEG', f'{NEW}/IMG_2865.JPEG'),
 ]
+
+# Explicit 4:3 crop of a pair frame, so both frames line up under the slider.
+PAIR_BOX = {'ba-view-patio-before': (553, 72, 2048, 1193)}
 
 os.makedirs(OUT, exist_ok=True)
 manifest = {}
@@ -109,6 +121,8 @@ def load(path):
 
 
 def emit(slug, path, widths, ratio=None, box=None):
+    if slugs is not None and slug not in slugs:
+        return
     im = load(path)
     if box:
         im = im.crop(box)
@@ -145,7 +159,12 @@ def emit(slug, path, widths, ratio=None, box=None):
 # Usage: build_images.py [--only hero,about,gallery,pairs,og]
 # With --only, the existing manifest.json is kept and only those slugs are
 # rebuilt (so a partial rebuild never rewrites unrelated photos).
-only = None
+# --slugs a,b narrows it further, to named slugs (use when adding photos).
+only = slugs = None
+if '--slugs' in sys.argv:
+    slugs = set(sys.argv[sys.argv.index('--slugs') + 1].split(','))
+    if '--only' not in sys.argv:
+        sys.exit('--slugs needs --only (e.g. --only gallery,pairs)')
 if '--only' in sys.argv:
     only = set(sys.argv[sys.argv.index('--only') + 1].split(','))
     with open(os.path.join(OUT, 'manifest.json'), encoding='utf-8') as f:
@@ -169,7 +188,8 @@ if want('gallery'):
         emit(slug, p, [600, 1000, 1600])
 if want('pairs'):
     for slug, b, a in PAIRS:
-        emit(slug + '-before', b, [900, 1500], ratio=(4, 3))
+        emit(slug + '-before', b, [900, 1500], ratio=(4, 3),
+             box=PAIR_BOX.get(slug + '-before'))
         emit(slug + '-after',  a, [900, 1500], ratio=(4, 3))
 
 # ── OG share image: 1200x630 JPG (WebP is not rendered by some scrapers) ─────

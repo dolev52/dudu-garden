@@ -895,5 +895,153 @@
   ],
   "ratio": 1.3333,
   "source": "IMG_4703.JPEG"
+ },
+ "lemon-mixed-border": {
+  "sizes": [
+   {
+    "file": "lemon-mixed-border-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "lemon-mixed-border-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "lemon-mixed-border-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_3354.JPEG"
+ },
+ "crape-myrtle-planter": {
+  "sizes": [
+   {
+    "file": "crape-myrtle-planter-600.webp",
+    "w": 600,
+    "h": 1067
+   },
+   {
+    "file": "crape-myrtle-planter-1000.webp",
+    "w": 1000,
+    "h": 1778
+   },
+   {
+    "file": "crape-myrtle-planter-1600.webp",
+    "w": 1600,
+    "h": 2844
+   }
+  ],
+  "ratio": 0.5625,
+  "source": "FA0F5E75-4638-419C-8239-C5AB5A2369F2.JPEG"
+ },
+ "trailing-geranium-deck": {
+  "sizes": [
+   {
+    "file": "trailing-geranium-deck-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "trailing-geranium-deck-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "trailing-geranium-deck-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_2148.JPEG"
+ },
+ "stephanotis-wall": {
+  "sizes": [
+   {
+    "file": "stephanotis-wall-600.webp",
+    "w": 600,
+    "h": 800
+   },
+   {
+    "file": "stephanotis-wall-1000.webp",
+    "w": 1000,
+    "h": 1333
+   }
+  ],
+  "ratio": 0.75,
+  "source": "IMG_2144.JPEG"
+ },
+ "dutch-iris-hedge": {
+  "sizes": [
+   {
+    "file": "dutch-iris-hedge-600.webp",
+    "w": 600,
+    "h": 448
+   },
+   {
+    "file": "dutch-iris-hedge-1000.webp",
+    "w": 1000,
+    "h": 747
+   },
+   {
+    "file": "dutch-iris-hedge-1600.webp",
+    "w": 1600,
+    "h": 1195
+   }
+  ],
+  "ratio": 1.3388,
+  "source": "IMG_3269.JPEG"
+ },
+ "dichondra-bidens-planter": {
+  "sizes": [
+   {
+    "file": "dichondra-bidens-planter-600.webp",
+    "w": 600,
+    "h": 450
+   },
+   {
+    "file": "dichondra-bidens-planter-1000.webp",
+    "w": 1000,
+    "h": 750
+   },
+   {
+    "file": "dichondra-bidens-planter-1600.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_4826.JPEG"
+ },
+ "ba-view-patio-before": {
+  "sizes": [
+   {
+    "file": "ba-view-patio-before-900.webp",
+    "w": 900,
+    "h": 675
+   }
+  ],
+  "ratio": 1.3336,
+  "source": "IMG_2263.JPEG"
+ },
+ "ba-view-patio-after": {
+  "sizes": [
+   {
+    "file": "ba-view-patio-after-900.webp",
+    "w": 900,
+    "h": 675
+   },
+   {
+    "file": "ba-view-patio-after-1500.webp",
+    "w": 1500,
+    "h": 1125
+   }
+  ],
+  "ratio": 1.3333,
+  "source": "IMG_2865.JPEG"
  }
 }
